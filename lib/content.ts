@@ -310,11 +310,6 @@ const he: Dictionary = {
         quote: "AI is getting faster. But is software engineering getting better?",
       },
       {
-        place: "כנס AI Builders 2026",
-        when: "ספטמבר 2026",
-        quote: "Behind the Backlog: Aligning Product and R&D Through Agentic Workflows",
-      },
-      {
         place: "הרצאות וסדנאות בחברות הייטק",
         detail: "ייעוץ, שתי הרצאות וסדנה לצוותי פיתוח",
       },
@@ -563,11 +558,6 @@ const en: Dictionary = {
       {
         place: "Unit 8200",
         quote: "AI is getting faster. But is software engineering getting better?",
-      },
-      {
-        place: "AI Builders 2026 conference",
-        when: "September 2026",
-        quote: "Behind the Backlog: Aligning Product and R&D Through Agentic Workflows",
       },
       {
         place: "Talks and workshops at hi-tech companies",

@@ -21,7 +21,7 @@ export default function Proof({ locale }: { locale: Locale }) {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {copy.items.map((item) => (
             <article key={item.place} className="card p-7 flex flex-col">
               <h3 className="text-lg font-bold text-ink-900 dark:text-white mb-3">
