@@ -188,12 +188,12 @@ const he: Dictionary = {
     themeDark: "מעבר למצב כהה",
   },
   hero: {
-    eyebrow: "Agentic Engineering · WSC Sports",
+    eyebrow: "Agentic Engineering & AI Transformation",
     title: "The Human Orchestrator",
     subtitle: "מניסויי AI לייצור מדיד, עם תהליכי עבודה של סוכנים שאדם מתזמר.",
     intro:
-      "אני אלעד זוארץ, מוביל Agentic Engineering & AI Transformation ב-WSC Sports. אני עוזר לצוותי R&D ומוצר להפסיק לייצר עוד פיילוטים ולהתחיל לייצר תוצאות: workflows ברורים, סוכנים שעובדים בתוך הפיתוח ולא לידו, ומדדים שמראים מה השתנה.",
-    tags: ["18+ שנות הנדסה וניהול", "מפתח ← Director", "Agentic Engineering ב-WSC Sports"],
+      "אני אלעד זוארץ, מוביל Agentic Engineering & AI Transformation. אני עוזר לצוותי R&D ומוצר להפסיק לייצר עוד פיילוטים ולהתחיל לייצר תוצאות: workflows ברורים, סוכנים שעובדים בתוך הפיתוח ולא לידו, ומדדים שמראים מה השתנה.",
+    tags: ["18+ שנות הנדסה וניהול", "מפתח ← Director", "Agentic Engineering & AI Transformation"],
     bookTalk: "להזמנת הרצאה",
     bookCall: "לקביעת שיחת היכרות",
     scroll: "גלילה למטה",
@@ -210,8 +210,8 @@ const he: Dictionary = {
     eyebrow: "אודות",
     title: "מי אני",
     paragraphs: [
-      "בניתי את הקריירה שלי בכל השלבים, ממפתח ועד Director, לאורך יותר מ-18 שנה. הובלתי קבוצות R&D של כמה צוותים והעליתי מערכות לייצור בסקייל. היום אני מוביל Agentic Engineering & AI Transformation ב-WSC Sports.",
-      "שם גם בניתי מוצר SDLC מבוסס סוכנים. הוא עבד, הוא היה אוטונומי, ואנשים אהבו אותו, אבל הוא לא שיפר את המהירות של הצוותים. מהטעויות האלה נולדה הגישה שאני מלמד היום: מתחילים ממדדים ומהצוות, ולא מהכלי.",
+      "בניתי את הקריירה שלי בכל השלבים, ממפתח ועד Director, לאורך יותר מ-18 שנה. הובלתי קבוצות R&D של כמה צוותים והעליתי מערכות לייצור בסקייל. היום אני מוביל Agentic Engineering & AI Transformation.",
+      "גם בניתי מוצר SDLC מבוסס סוכנים. הוא עבד, הוא היה אוטונומי, ואנשים אהבו אותו, אבל הוא לא שיפר את המהירות של הצוותים. מהטעויות האלה נולדה הגישה שאני מלמד היום: מתחילים ממדדים ומהצוות, ולא מהכלי.",
       "אני לא מוכר עוד כלי AI. אני מלמד צוותים לתזמר אנשים, תהליכים וסוכנים לכיוון של תוצאה אחת מדידה.",
     ],
     photoAlt: "אלעד זוארץ",
@@ -224,7 +224,7 @@ const he: Dictionary = {
         key: "story",
         kicker: "הרצאה 1",
         title: "בניתי מוצר AI מצוין, והוא לא שיפר כלום",
-        lede: 'הסיפור האישי שלי מ-WSC Sports. הגעתי עם מנדט עמום מראש הפיתוח וציפיות גבוהות, פירקתי את הבעיה לחלק "טכני" (שלי) וחלק "ניהולי" (לא שלי), ובניתי מוצר SDLC מבוסס סוכנים כמו פאונדר, בלילות.',
+        lede: 'הסיפור האישי שלי. הגעתי עם מנדט עמום מראש הפיתוח וציפיות גבוהות, פירקתי את הבעיה לחלק "טכני" (שלי) וחלק "ניהולי" (לא שלי), ובניתי מוצר SDLC מבוסס סוכנים כמו פאונדר, בלילות.',
         mistakesTitle: "חמש הטעויות",
         mistakes: [
           "בניתי מהראש שלי ולא ממה שהצוותים צריכים.",
@@ -442,12 +442,12 @@ const en: Dictionary = {
     themeDark: "Switch to dark mode",
   },
   hero: {
-    eyebrow: "Agentic Engineering · WSC Sports",
+    eyebrow: "Agentic Engineering & AI Transformation",
     title: "The Human Orchestrator",
     subtitle: "From AI experiments to measurable production, with agent workflows orchestrated by humans.",
     intro:
-      "I'm Elad Zoarets. I lead Agentic Engineering & AI Transformation at WSC Sports. I help R&D and product teams stop producing pilots and start producing results: clear workflows, agents that work inside development instead of beside it, and metrics that show what actually changed.",
-    tags: ["18+ years engineering & leadership", "IC → Director", "Agentic Engineering at WSC Sports"],
+      "I'm Elad Zoarets. I lead Agentic Engineering & AI Transformation. I help R&D and product teams stop producing pilots and start producing results: clear workflows, agents that work inside development instead of beside it, and metrics that show what actually changed.",
+    tags: ["18+ years engineering & leadership", "IC → Director", "Agentic Engineering & AI Transformation"],
     bookTalk: "Book a talk",
     bookCall: "Schedule an intro call",
     scroll: "Scroll down",
@@ -464,8 +464,8 @@ const en: Dictionary = {
     eyebrow: "About",
     title: "About me",
     paragraphs: [
-      "I've worked every rung of the ladder, from hands-on developer to Director, over 18+ years. I led multi-team R&D groups and shipped production systems at scale. Today I lead Agentic Engineering & AI Transformation at WSC Sports.",
-      "That's where I built an agent-based SDLC product. It worked, it was autonomous, people liked it, and it didn't make the teams any faster. The approach I teach today came out of those mistakes: start from the metrics and the team, not the tool.",
+      "I've worked every rung of the ladder, from hands-on developer to Director, over 18+ years. I led multi-team R&D groups and shipped production systems at scale. Today I lead Agentic Engineering & AI Transformation.",
+      "I also built an agent-based SDLC product. It worked, it was autonomous, people liked it, and it didn't make the teams any faster. The approach I teach today came out of those mistakes: start from the metrics and the team, not the tool.",
       "I don't sell another AI tool. I teach teams to orchestrate people, processes, and agents toward one measurable outcome.",
     ],
     photoAlt: "Elad Zoarets",
@@ -478,7 +478,7 @@ const en: Dictionary = {
         key: "story",
         kicker: "Talk 1",
         title: "I built a great AI product, and it didn't improve anything",
-        lede: 'My personal story from WSC Sports. I arrived with a vague mandate from the head of R&D and high expectations, split the problem into a "technical" part (mine) and a "managerial" part (not mine), and built an agent-based SDLC product like a founder, at night.',
+        lede: 'My personal story. I arrived with a vague mandate from the head of R&D and high expectations, split the problem into a "technical" part (mine) and a "managerial" part (not mine), and built an agent-based SDLC product like a founder, at night.',
         mistakesTitle: "The five mistakes",
         mistakes: [
           "I built from my own head, not from what the teams needed.",
