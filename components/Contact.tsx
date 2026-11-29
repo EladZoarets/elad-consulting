@@ -1,8 +1,11 @@
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Linkedin, Mail } from "lucide-react";
 import { getDict } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 
-const icons = [Linkedin, Github, Mail];
+function iconFor(href: string) {
+  if (href.includes("linkedin.com")) return Linkedin;
+  return Mail;
+}
 
 export default function Contact({ locale }: { locale: Locale }) {
   const copy = getDict(locale).contact;
@@ -21,9 +24,9 @@ export default function Contact({ locale }: { locale: Locale }) {
           {copy.title}
         </h2>
 
-        <div className="grid sm:grid-cols-3 gap-4 text-start">
-          {copy.links.map((link, index) => {
-            const Icon = icons[index] ?? Mail;
+        <div className="grid sm:grid-cols-2 gap-4 text-start max-w-2xl mx-auto">
+          {copy.links.map((link) => {
+            const Icon = iconFor(link.href);
             return (
               <a
                 key={link.href}
