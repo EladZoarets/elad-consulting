@@ -376,12 +376,6 @@ const he: Dictionary = {
         aria: "פתיחת פרופיל הלינקדאין של אלעד זוארץ",
       },
       {
-        label: "GitHub",
-        handle: "@eladzoarets",
-        href: "https://github.com/eladzoarets",
-        aria: "פתיחת פרופיל הגיטהאב של אלעד זוארץ",
-      },
-      {
         label: "מייל",
         handle: "eladzoarets@gmail.com",
         href: "mailto:eladzoarets@gmail.com",
@@ -624,12 +618,6 @@ const en: Dictionary = {
         handle: "in/eladz",
         href: "https://www.linkedin.com/in/eladz",
         aria: "Open Elad Zoarets LinkedIn profile",
-      },
-      {
-        label: "GitHub",
-        handle: "@eladzoarets",
-        href: "https://github.com/eladzoarets",
-        aria: "Open Elad Zoarets GitHub profile",
       },
       {
         label: "Email",
