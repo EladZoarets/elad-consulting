@@ -1,25 +1,12 @@
 import type { Metadata } from "next";
-import { Heebo, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import "@fontsource-variable/heebo/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { getDict } from "@/lib/content";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-
-const sans = Heebo({
-  subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 const site = "https://elad-consulting.com";
 
@@ -110,7 +97,7 @@ export default function LocaleLayout({
           }}
         />
       </head>
-      <body className={`${sans.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}>
+      <body className="bg-bg font-sans text-fg antialiased">
         <a className="skip-link" href="#content">
           {skip}
         </a>
