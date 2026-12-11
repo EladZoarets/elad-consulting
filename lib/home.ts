@@ -43,7 +43,7 @@ const he: HomeContent = {
   visionLede:
     "הכלי לבד לא משנה את קצב הצוות. מה שמשנה הוא תהליך עם שערים, ראיות, ואדם שמתזמר.",
   stages: [
-    { title: "Copilot", body: "כלי עזר. יושב ליד העבודה." },
+    { title: "עוזר AI", body: "כלי עזר. יושב ליד העבודה." },
     { title: "Agentic SDLC", body: "תהליך. הסוכנים עובדים בתוך הפיתוח, עם שער אישור." },
     { title: "Software Factory", body: "קו ייצור. ובהמשך, Dark Factory." },
   ],
@@ -96,7 +96,7 @@ const en: HomeContent = {
   visionTitle: "From a helper tool to a software factory",
   visionLede: "The tool alone does not change a team's pace. A process with gates, evidence, and a human orchestrator does.",
   stages: [
-    { title: "Copilot", body: "A helper tool. It sits beside the work." },
+    { title: "AI Assistant", body: "A helper tool. It sits beside the work." },
     { title: "Agentic SDLC", body: "A process. Agents work inside development, with an approval gate." },
     { title: "Software Factory", body: "A production line. Later, a dark factory." },
   ],
