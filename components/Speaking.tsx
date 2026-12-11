@@ -1,7 +1,10 @@
-import { ArrowRight, Compass, GitBranch, Laptop, Lightbulb, Mail } from "lucide-react";
+import { ArrowRight, Compass, GitBranch, Laptop, Lightbulb } from "lucide-react";
 import { LocaleText } from "@/components/MixedText";
+import Button from "@/components/ui/Button";
+import EmailButton from "@/components/ui/EmailButton";
 import type { Bullet, Talk } from "@/lib/content";
 import { getDict } from "@/lib/content";
+import { getHome } from "@/lib/home";
 import type { Locale } from "@/lib/i18n";
 
 const icons = {
@@ -14,14 +17,16 @@ function BulletList({ bullets, locale }: { bullets: Bullet[]; locale: Locale }) 
   return (
     <ul className="space-y-3">
       {bullets.map((bullet, index) => (
-        <li key={index} className="flex items-start gap-2.5 text-ink-600 dark:text-gray-300 leading-relaxed">
-          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" />
+        <li key={index} className="flex items-start gap-2.5 text-fg">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-sm bg-agent" />
           <span>
             {bullet.type === "text" && <LocaleText locale={locale} text={bullet.text} />}
             {bullet.type === "terms" && (
               <span className="block">
-                <span><LocaleText locale={locale} text={bullet.lead} /></span>
-                <span dir="ltr" className="mt-1 block text-left font-medium text-ink-800 dark:text-white">
+                <span>
+                  <LocaleText locale={locale} text={bullet.lead} />
+                </span>
+                <span dir="ltr" lang="en" className="mt-1 block font-medium text-fg">
                   {bullet.terms}
                 </span>
               </span>
@@ -33,11 +38,11 @@ function BulletList({ bullets, locale }: { bullets: Bullet[]; locale: Locale }) 
                     <LocaleText locale={locale} text={bullet.before} />
                   </span>
                 ) : null}
-                <span dir="ltr" className="inline-flex flex-wrap items-center gap-1.5">
+                <span dir="ltr" lang="en" className="inline-flex flex-wrap items-center gap-1.5">
                   {bullet.steps.map((step, stepIndex) => (
                     <span key={step} className="inline-flex items-center gap-1.5">
-                      {stepIndex > 0 && <ArrowRight size={14} className="text-gold-500 shrink-0" />}
-                      <span className="font-semibold text-ink-800 dark:text-white">{step}</span>
+                      {stepIndex > 0 && <ArrowRight size={14} strokeWidth={1.5} className="shrink-0 text-agent" />}
+                      <span className="font-semibold text-fg">{step}</span>
                     </span>
                   ))}
                 </span>
@@ -53,8 +58,8 @@ function BulletList({ bullets, locale }: { bullets: Bullet[]; locale: Locale }) 
 
 function AudienceLine({ label, text, locale }: { label: string; text: string; locale: Locale }) {
   return (
-    <p className="text-sm text-ink-500 dark:text-gray-400">
-      <span className="font-bold text-gold-600 dark:text-gold-400">{label}: </span>
+    <p className="text-sm text-muted">
+      <span className="font-semibold text-human">{label}: </span>
       <LocaleText locale={locale} text={text} />
     </p>
   );
@@ -64,52 +69,47 @@ function TalkCard({ talk, featured = false, locale }: { talk: Talk; featured?: b
   const Icon = icons[talk.key as keyof typeof icons] ?? Lightbulb;
 
   return (
-    <article className={`card p-7 md:p-8 flex flex-col ${featured ? "md:p-10" : ""}`}>
-      <div className="flex items-center gap-3 mb-4">
-        <span className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center shrink-0">
-          <Icon size={20} className="text-gold-500" />
-        </span>
-        <span className="text-sm font-bold text-gold-600 dark:text-gold-400">{talk.kicker}</span>
+    <article className={`flex flex-col border border-line bg-surface p-6 md:p-8 ${featured ? "md:p-10" : ""}`}>
+      <div className="mb-4 flex items-center gap-3">
+        <Icon size={20} strokeWidth={1.5} className="shrink-0 text-agent" aria-hidden="true" />
+        <span className="text-sm font-semibold text-human">{talk.kicker}</span>
       </div>
       <h3
-        className={`font-extrabold text-ink-900 dark:text-white leading-snug mb-4 ${
-          featured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
-        } ${talk.englishTitle ? "embed-ltr" : ""}`}
+        className={`mb-4 font-display text-h3 text-fg ${talk.englishTitle ? "embed-ltr" : ""}`}
         dir={talk.englishTitle ? "ltr" : undefined}
+        lang={talk.englishTitle ? "en" : undefined}
       >
         {talk.englishTitle ? talk.title : <LocaleText locale={locale} text={talk.title} />}
       </h3>
-      <p className="text-ink-500 dark:text-gray-400 leading-relaxed mb-6">
+      <p className="mb-6 text-muted">
         <LocaleText locale={locale} text={talk.lede} />
       </p>
 
       {talk.mistakes && (
-        <div className="grid lg:grid-cols-2 gap-6 mb-6">
+        <div className="mb-6 grid gap-6 lg:grid-cols-2">
           <div>
-            <h4 className="font-bold text-ink-900 dark:text-white mb-3">{talk.mistakesTitle}</h4>
+            <h4 className="mb-3 font-semibold text-fg">{talk.mistakesTitle}</h4>
             <ol className="space-y-3">
               {talk.mistakes.map((mistake, index) => (
-                <li key={mistake} className="flex items-start gap-3 text-ink-600 dark:text-gray-300 leading-relaxed">
-                  <span className="w-6 h-6 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <li key={mistake} className="flex items-start gap-3 text-fg">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border border-human font-mono text-xs text-human">
                     {index + 1}
                   </span>
-                  <span><LocaleText locale={locale} text={mistake} /></span>
+                  <span>
+                    <LocaleText locale={locale} text={mistake} />
+                  </span>
                 </li>
               ))}
             </ol>
           </div>
           <div className="space-y-4">
-            <div className="rounded-2xl border hairline p-5">
-              <h4 className="font-bold text-gold-600 dark:text-gold-400 mb-2">{talk.turningLabel}</h4>
-              <p className="text-ink-700 dark:text-gray-200 leading-relaxed">
-                {talk.turning && <LocaleText locale={locale} text={talk.turning} />}
-              </p>
+            <div className="border border-line p-5">
+              <h4 className="mb-2 font-semibold text-human">{talk.turningLabel}</h4>
+              <p className="text-fg">{talk.turning && <LocaleText locale={locale} text={talk.turning} />}</p>
             </div>
-            <div className="rounded-2xl border hairline p-5">
-              <h4 className="font-bold text-ink-900 dark:text-white mb-2">{talk.todayLabel}</h4>
-              <p className="text-ink-600 dark:text-gray-300 leading-relaxed">
-                {talk.today && <LocaleText locale={locale} text={talk.today} />}
-              </p>
+            <div className="border border-line p-5">
+              <h4 className="mb-2 font-semibold text-fg">{talk.todayLabel}</h4>
+              <p className="text-muted">{talk.today && <LocaleText locale={locale} text={talk.today} />}</p>
             </div>
           </div>
         </div>
@@ -122,13 +122,13 @@ function TalkCard({ talk, featured = false, locale }: { talk: Talk; featured?: b
       )}
 
       {talk.roles && (
-        <ul className="space-y-3 mb-6">
+        <ul className="mb-6 space-y-3">
           {talk.roles.map((role) => (
-            <li key={role.term} className="rounded-xl border hairline px-4 py-3">
-              <div dir="ltr" className="embed-ltr font-bold text-ink-900 dark:text-white">
+            <li key={role.term} className="border border-line-strong px-4 py-3">
+              <div dir="ltr" lang="en" className="embed-ltr font-semibold text-fg">
                 {role.term}
               </div>
-              {role.detail && <div className="text-sm text-ink-500 dark:text-gray-400 mt-0.5">{role.detail}</div>}
+              {role.detail && <div className="mt-0.5 text-sm text-muted">{role.detail}</div>}
             </li>
           ))}
         </ul>
@@ -142,57 +142,55 @@ function TalkCard({ talk, featured = false, locale }: { talk: Talk; featured?: b
 }
 
 export default function Speaking({ locale }: { locale: Locale }) {
-  const { speaking: copy, contact } = getDict(locale);
-  const email = contact.links.find(({ href }) => href.startsWith("mailto:"));
+  const copy = getDict(locale).speaking;
+  const home = getHome(locale);
   const [featured, ...rest] = copy.talks;
 
   return (
-    <section id="speaking" className="relative py-24 md:py-32 px-6 band scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-3xl mb-14">
-          <span
-            className={`text-sm font-bold text-gold-600 dark:text-gold-400 ${
-              locale === "en" ? "uppercase tracking-widest" : "tracking-wide"
-            }`}
-          >
+    <section id="speaking" className="scroll-mt-24 bg-surface-2/40 px-4 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex max-w-3xl flex-col gap-4">
+          <p className={`font-mono text-label text-agent ${locale === "en" ? "uppercase tracking-widest" : ""}`}>
             {copy.eyebrow}
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-ink-900 dark:text-white mt-3 leading-tight">
-            {copy.title}
-          </h2>
+          </p>
+          <h2 className="font-display text-h2 text-fg">{copy.title}</h2>
+          <a href={`/${locale}/talks`} className="inline-flex min-h-11 items-center font-semibold text-human">
+            {home.speakingMore}
+          </a>
         </div>
 
         <div className="space-y-6">
           {featured && <TalkCard talk={featured} featured locale={locale} />}
-          <div className="grid lg:grid-cols-2 gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
             {rest.map((talk) => (
               <TalkCard key={talk.key} talk={talk} locale={locale} />
             ))}
           </div>
 
-          <article className="card p-7 md:p-10 ring-1 ring-gold-500/25">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center shrink-0">
-                <Laptop size={20} className="text-gold-500" />
-              </span>
-              <span className="text-sm font-bold text-gold-600 dark:text-gold-400">{copy.workshop.kicker}</span>
+          <article className="border border-human bg-surface p-6 md:p-10">
+            <div className="mb-4 flex items-center gap-3">
+              <Laptop size={20} strokeWidth={1.5} className="text-agent" aria-hidden="true" />
+              <span className="text-sm font-semibold text-human">{copy.workshop.kicker}</span>
             </div>
-            <h3 className="text-2xl md:text-3xl font-extrabold text-ink-900 dark:text-white mb-4 leading-snug">
+            <h3 className="font-display text-h3 text-fg">
               <LocaleText locale={locale} text={copy.workshop.title} />
             </h3>
-            <p className="text-ink-500 dark:text-gray-400 text-lg leading-relaxed mb-6 max-w-3xl">
+            <p className="mt-4 max-w-3xl text-lg text-muted">
               <LocaleText locale={locale} text={copy.workshop.lede} />
             </p>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-2">
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-8">
               <AudienceLine label={copy.workshop.audienceLabel} text={copy.workshop.audience} locale={locale} />
               <AudienceLine label={copy.workshop.durationLabel} text={copy.workshop.duration} locale={locale} />
             </div>
+            <a href={`/${locale}/workshops`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-human">
+              {home.workshopMore}
+            </a>
           </article>
 
-          <div className="card p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col justify-between gap-6 border border-line bg-surface p-6 md:flex-row md:items-center md:p-8">
             <div className="max-w-2xl">
-              <h3 className="text-2xl font-extrabold text-ink-900 dark:text-white mb-3">{copy.ctaTitle}</h3>
-              <div className="space-y-1.5 text-ink-500 dark:text-gray-400 leading-relaxed">
+              <h3 className="font-display text-h3 text-fg">{copy.ctaTitle}</h3>
+              <div className="mt-3 space-y-1.5 text-muted">
                 {copy.ctaLines.map((line) => (
                   <p key={line}>
                     <LocaleText locale={locale} text={line} />
@@ -200,23 +198,12 @@ export default function Speaking({ locale }: { locale: Locale }) {
                 ))}
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
-              {email && (
-                <a
-                  href={`${email.href}?subject=${encodeURIComponent(copy.emailSubject)}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold-500 text-ink-950 font-bold hover:bg-gold-400 hover:shadow-glow-gold transition-all"
-                >
-                  <Mail size={16} aria-hidden="true" />
-                  {copy.emailButton}
-                </a>
-              )}
-              <a
-                href="#booking"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border hairline text-ink-900 dark:text-white font-bold hover:border-gold-500 transition-all"
-              >
+            <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+              <EmailButton locale={locale} variant="primary" />
+              <Button as="a" href="#booking" variant="secondary">
                 {copy.ctaButton}
-                <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
-              </a>
+                <ArrowRight size={16} strokeWidth={1.5} className="rtl:rotate-180" aria-hidden="true" />
+              </Button>
             </div>
           </div>
         </div>

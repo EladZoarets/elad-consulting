@@ -146,6 +146,14 @@ export type Dictionary = {
     rights: string;
     built: string;
   };
+  offerMail: {
+    talks: string;
+    workshops: string;
+    programs: string;
+  };
+  a11y: {
+    skip: string;
+  };
   notFound: {
     title: string;
     body: string;
@@ -177,11 +185,11 @@ const he: Dictionary = {
   },
   nav: {
     links: [
+      { href: "/talks", label: "הרצאות" },
+      { href: "/workshops", label: "סדנאות" },
+      { href: "/programs", label: "תוכניות" },
       { href: "#about", label: "אודות" },
-      { href: "#speaking", label: "הרצאות" },
-      { href: "#proof", label: "הופעות" },
       { href: "#blog", label: "מהשטח" },
-      { href: "#contact", label: "יצירת קשר" },
     ],
     cta: "לקביעת שיחה",
     openMenu: "פתיחת תפריט",
@@ -191,12 +199,12 @@ const he: Dictionary = {
   },
   hero: {
     eyebrow: "Agentic Engineering & AI Transformation",
-    title: "The Human Orchestrator",
+    title: "AI כותב את הקוד. מי מתזמר את המפעל?",
     subtitle: "מניסויי AI לייצור מדיד, עם תהליכי עבודה של סוכנים שאדם מתזמר.",
     intro:
       "אני אלעד זוארץ, מוביל Agentic Engineering & AI Transformation. אני עוזר לצוותי R&D ומוצר להפסיק לייצר עוד פיילוטים ולהתחיל לייצר תוצאות: workflows ברורים, סוכנים שעובדים בתוך הפיתוח ולא לידו, ומדדים שמראים מה השתנה.",
-    tags: ["18+ שנות הנדסה וניהול", "מפתח ← Director", "Agentic Engineering & AI Transformation"],
-    bookTalk: "להזמנת הרצאה",
+    tags: ["18+ שנות הנדסה וניהול", "ארגון R&D של כ-300 מפתחים"],
+    bookTalk: "להזמנת הרצאה או סדנה",
     bookCall: "לקביעת שיחת היכרות",
     scroll: "גלילה למטה",
   },
@@ -391,6 +399,14 @@ const he: Dictionary = {
     rights: "© 2026 Elad Zoarets · כל הזכויות שמורות",
     built: "נבנה עם AI · Next.js · Tailwind",
   },
+  offerMail: {
+    talks: "בירור על הרצאה או קיינוט",
+    workshops: "בירור על סדנת Agentic SDLC",
+    programs: "בירור על תוכנית ליווי",
+  },
+  a11y: {
+    skip: "דלג לתוכן",
+  },
   notFound: {
     title: "העמוד לא נמצא",
     body: "אפשר לחזור לעמוד הבית.",
@@ -422,11 +438,11 @@ const en: Dictionary = {
   },
   nav: {
     links: [
+      { href: "/talks", label: "Talks" },
+      { href: "/workshops", label: "Workshops" },
+      { href: "/programs", label: "Programs" },
       { href: "#about", label: "About" },
-      { href: "#speaking", label: "Talks" },
-      { href: "#proof", label: "Appearances" },
       { href: "#blog", label: "Writing" },
-      { href: "#contact", label: "Contact" },
     ],
     cta: "Book a Call",
     openMenu: "Open menu",
@@ -436,12 +452,12 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Agentic Engineering & AI Transformation",
-    title: "The Human Orchestrator",
+    title: "AI writes the code. Who orchestrates the factory?",
     subtitle: "From AI experiments to measurable production, with agent workflows orchestrated by humans.",
     intro:
       "I'm Elad Zoarets. I lead Agentic Engineering & AI Transformation. I help R&D and product teams stop producing pilots and start producing results: clear workflows, agents that work inside development instead of beside it, and metrics that show what actually changed.",
-    tags: ["18+ years engineering & leadership", "IC → Director", "Agentic Engineering & AI Transformation"],
-    bookTalk: "Book a talk",
+    tags: ["18+ years engineering & leadership", "an R&D org of about 300 developers"],
+    bookTalk: "Book a talk or workshop",
     bookCall: "Schedule an intro call",
     scroll: "Scroll down",
   },
@@ -636,6 +652,14 @@ const en: Dictionary = {
   footer: {
     rights: "© 2026 Elad Zoarets · All rights reserved",
     built: "Built with AI · Next.js · Tailwind",
+  },
+  offerMail: {
+    talks: "Talk or keynote inquiry",
+    workshops: "Agentic SDLC workshop inquiry",
+    programs: "Team program inquiry",
+  },
+  a11y: {
+    skip: "Skip to content",
   },
   notFound: {
     title: "Page not found",

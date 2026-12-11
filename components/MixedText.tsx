@@ -13,12 +13,9 @@ export default function MixedText({ text }: { text: string }) {
         if (!part) return null;
         if (index % 2 === 1) {
           return (
-            <Fragment key={index}>
-              <span dir="ltr" className="inline-block max-w-full text-left align-bottom">
-                {part}
-              </span>
-              {"\u200F"}
-            </Fragment>
+            <bdi key={index} dir="ltr" className="embed-ltr inline-block max-w-full align-bottom">
+              {part}
+            </bdi>
           );
         }
         return <Fragment key={index}>{part}</Fragment>;

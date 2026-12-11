@@ -3,58 +3,44 @@ module.exports = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        // Deep navy / charcoal base
-        ink: {
-          950: "#08090d",
-          900: "#0d0f16",
-          850: "#12141d",
-          800: "#171a24",
-          700: "#20242f",
-          600: "#2c3140",
-          500: "#3d4356",
-        },
-        // Warm gold accent
-        gold: {
-          300: "#fcd34d",
-          400: "#fbbf24",
-          500: "#f5a623",
-          600: "#e09512",
-          700: "#b87708",
-        },
-        // Light-mode paper tones
-        paper: {
-          50: "#fafaf8",
-          100: "#f4f3ef",
-          200: "#e9e7e0",
-        },
+        bg: "rgb(var(--bg) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        "line-strong": "rgb(var(--line-strong) / <alpha-value>)",
+        fg: "rgb(var(--fg) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        human: "rgb(var(--human) / <alpha-value>)",
+        "human-fill": "rgb(var(--human-fill) / <alpha-value>)",
+        "on-human": "rgb(var(--on-human) / <alpha-value>)",
+        agent: "rgb(var(--agent) / <alpha-value>)",
+        "agent-fill": "rgb(var(--agent-fill) / <alpha-value>)",
+        "on-agent": "rgb(var(--on-agent) / <alpha-value>)",
+        danger: "rgb(var(--danger) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-heebo)", "var(--font-inter)", "sans-serif"],
-        latin: ["var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      boxShadow: {
-        "glow-gold": "0 0 40px -8px rgba(245, 166, 35, 0.35)",
-        card: "0 8px 40px -12px rgba(0, 0, 0, 0.45)",
-        "card-light": "0 8px 40px -16px rgba(15, 23, 42, 0.18)",
+      borderRadius: {
+        DEFAULT: "6px",
+        sm: "4px",
+        md: "6px",
+        lg: "8px",
       },
-      keyframes: {
-        "spin-slow": {
-          from: { transform: "rotate(0deg)" },
-          to: { transform: "rotate(360deg)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-      },
-      animation: {
-        "spin-slow": "spin-slow 24s linear infinite",
-        float: "float 6s ease-in-out infinite",
+      fontSize: {
+        display: ["clamp(2.25rem, 1.2rem + 4.5vw, 4.5rem)", { lineHeight: "1.12" }],
+        h2: ["clamp(1.75rem, 1.2rem + 2.2vw, 3rem)", { lineHeight: "1.2" }],
+        h3: ["clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem)", { lineHeight: "1.3" }],
+        "body-lg": ["clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)", { lineHeight: "1.7" }],
+        label: ["0.8125rem", { lineHeight: "1.4" }],
       },
     },
   },

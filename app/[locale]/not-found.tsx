@@ -2,23 +2,19 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center gap-5">
-      <p className="text-sm font-bold tracking-widest text-gold-600 dark:text-gold-400">404</p>
-      <h1 className="text-3xl md:text-5xl font-extrabold text-ink-900 dark:text-white">Page not found</h1>
-      <p className="text-lg text-ink-500 dark:text-gray-400" dir="rtl">
+    <main id="content" className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 pt-24 text-center">
+      <p className="font-mono text-label text-agent" dir="ltr">
+        404
+      </p>
+      <h1 className="font-display text-h2 text-fg">Page not found</h1>
+      <p className="text-lg text-muted" dir="rtl" lang="he">
         העמוד לא נמצא
       </p>
       <div className="flex items-center gap-3">
-        <Link
-          href="/he"
-          className="inline-flex items-center px-5 py-2.5 rounded-full bg-gold-500 text-ink-950 text-sm font-bold"
-        >
+        <Link href="/he" className="inline-flex min-h-11 items-center rounded-md bg-human-fill px-5 text-sm font-semibold text-on-human">
           עברית
         </Link>
-        <Link
-          href="/en"
-          className="inline-flex items-center px-5 py-2.5 rounded-full border hairline text-sm font-bold"
-        >
+        <Link href="/en" className="inline-flex min-h-11 items-center rounded-md border border-line-strong px-5 text-sm font-semibold text-fg">
           English
         </Link>
       </div>
