@@ -28,23 +28,20 @@ export function SwissHome({ locale }: { locale: Locale }) {
       <CursorMark />
       <Mast locale={locale} path="/lab/b" />
       <section className="b-hero">
-        <p className="b-name b-name-ink" aria-hidden="true">
-          {copy.surname}
-        </p>
+        <div className="b-hero-copy">
+          <p className="b-name">{copy.surname}</p>
+          <h1 className="sr-only">{copy.name}</h1>
+          <p className="b-role">{copy.roleLine}</p>
+        </div>
         <div className="b-photo">
           <Portrait
             tone="wall"
             alt={copy.portraitAlt}
-            sizes="(min-width: 900px) 440px, 86vw"
+            sizes="(min-width: 900px) 380px, 88vw"
             priority
             className="lab-cover lab-cover-wall"
           />
         </div>
-        <p className="b-name b-name-bone" aria-hidden="true">
-          {copy.surname}
-        </p>
-        <h1 className="sr-only">{copy.name}</h1>
-        <p className="b-role">{copy.roleLine}</p>
       </section>
       <section id="catalog" className="b-catalog">
         <h2>{copy.catalogHeading}</h2>

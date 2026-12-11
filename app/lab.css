@@ -159,17 +159,18 @@ html:has(.lab-a) body {
   text-decoration: none;
 }
 
-.a-book:hover {
+.lab-a a.a-book:hover {
   background: #3a332c;
+  color: var(--paper);
 }
 
 .a-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 500px);
-  gap: 2.5rem;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 460px);
+  gap: 2rem;
+  align-items: center;
   min-height: calc(100vh - 64px);
-  padding: 2rem 1.75rem 3rem;
+  padding: 2.5rem 1.75rem 3rem;
 }
 
 .a-photo,
@@ -180,13 +181,19 @@ html:has(.lab-a) body {
 }
 
 .a-photo {
-  height: min(72vh, 680px);
+  height: min(64vh, 600px);
+  z-index: 1;
+}
+
+.a-copy {
+  position: relative;
+  z-index: 2;
 }
 
 .a-copy h1 {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.7rem, 5vw, 5.1rem);
-  max-width: 11ch;
+  font-size: clamp(2.5rem, 4.2vw, 4.35rem);
+  max-width: 16ch;
 }
 
 @media (min-width: 900px) {
@@ -199,8 +206,9 @@ html:has(.lab-a) body {
   }
 
   .a-hero h1 .lab-line:last-child {
-    width: calc(100% + 7rem);
-    margin-inline-end: -7rem;
+    width: calc(100% + 5.5rem);
+    margin-inline-end: -5.5rem;
+    padding-inline: 0.15em;
     background: var(--paper);
     position: relative;
     z-index: 2;
@@ -234,16 +242,21 @@ html:has(.lab-a) body {
 
 .a-choices button {
   min-height: 44px;
-  padding: 0.55rem 0.9rem;
+  padding: 0.35rem 0;
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--ink);
   font: inherit;
+  font-family: var(--font-frank), serif;
+  font-size: 1.2rem;
 }
 
 .a-choices button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+  border-bottom-color: var(--ink);
+  padding-inline: 0.7rem;
 }
 
 .a-verdict {
@@ -554,52 +567,43 @@ html:has(.lab-b) body {
 }
 
 .b-hero {
-  position: relative;
-  min-height: calc(100vh - 64px);
   display: grid;
-  place-items: center;
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+  align-items: end;
+  gap: 2.75rem;
+  min-height: calc(100vh - 64px);
+  padding: 2rem 1.5rem 2.75rem;
+}
+
+.b-hero-copy {
+  min-width: 0;
+  padding-bottom: 0.25rem;
+  text-align: end;
 }
 
 .lab-b .b-name {
-  grid-area: 1 / 1;
-  align-self: center;
-  margin: min(18vh, 140px) 0 0;
-  font-size: clamp(8rem, 26vw, 24rem);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(5.5rem, 18vw, 16rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   text-wrap: nowrap;
 }
 
-.b-name-ink {
-  z-index: 0;
-  color: var(--ink);
-}
-
-.b-name-bone {
-  display: none;
-}
-
 .b-photo {
   position: relative;
-  grid-area: 1 / 1;
-  z-index: 1;
-  width: min(440px, 40vw);
-  height: min(640px, 68vh);
+  width: 100%;
+  height: min(68vh, 620px);
   overflow: hidden;
 }
 
 .b-role {
-  position: absolute;
-  z-index: 3;
-  inset-inline-start: 1.5rem;
-  top: 1.4rem;
-  max-width: 16rem;
-  margin: 0;
+  max-width: 22rem;
+  margin: 1.25rem 0 0;
   font-size: 1.05rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .b-catalog,
@@ -1059,10 +1063,10 @@ html:has(.lab-c) body {
 
 .c-system {
   display: grid;
-  grid-template-columns: minmax(240px, 400px) minmax(0, 1fr);
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-  align-items: stretch;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: start;
 }
 
 .c-photo,
@@ -1073,7 +1077,7 @@ html:has(.lab-c) body {
 }
 
 .c-photo {
-  min-height: 460px;
+  height: 440px;
 }
 
 .c-photo figcaption {
@@ -1096,6 +1100,19 @@ html:has(.lab-c) body {
   font-size: 0.82rem;
   letter-spacing: 0;
   color: var(--soft);
+}
+
+.c-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+}
+
+.c-log ol,
+.c-subject {
+  width: 100%;
 }
 
 .c-log ol {
@@ -1361,14 +1378,23 @@ html:has(.lab-c) body {
     grid-template-areas: "num title plus" "num meta plus";
   }
 
+  .b-hero {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 1.25rem;
+    min-height: 0;
+    padding-top: 1.5rem;
+  }
+
   .b-photo {
-    width: min(220px, 56vw);
-    height: min(380px, 52vh);
+    order: 2;
+    width: 74%;
+    height: 58vw;
+    max-height: 320px;
   }
 
   .lab-b .b-name {
-    font-size: 40vw;
-    margin-top: 10vh;
+    font-size: 42vw;
   }
 
   .b-panel-inner {
@@ -1389,15 +1415,16 @@ html:has(.lab-c) body {
   }
 
   .c-log li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "step state" "evidence evidence";
     gap: 0.15rem 1rem;
+    align-items: baseline;
   }
 
-  .c-evidence {
-    flex-basis: 100%;
-  }
+  .c-step { grid-area: step; }
+  .c-state { grid-area: state; }
+  .c-evidence { grid-area: evidence; }
 
   .a-copy h1,
   .c-hero h1,
