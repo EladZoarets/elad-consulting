@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 const site = "https://elad-consulting.com";
 const paths = ["", "/talks", "/workshops", "/programs"];
 
+// Lab previews (/he/lab, /en/lab) are noindex and intentionally absent.
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-11");
   return paths.flatMap((path, index) => {
