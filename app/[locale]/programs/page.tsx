@@ -1,24 +1,43 @@
 import { notFound } from "next/navigation";
-import { CatalogRows } from "@/components/site/CatalogRows";
-import { getLab } from "@/lib/lab/catalog";
-import { programSlugs } from "@/lib/site/paths";
-import { pageMeta } from "@/lib/seo";
+import { AccentHeading, BulletList, Prose } from "@/components/site/Blocks";
+import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { getSite } from "@/lib/site-copy";
+
+const accent = "#4F7CFF";
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return {};
-  const title = params.locale === "he" ? "תוכנית הטמעה · אלעד זוארץ" : "Team program · Elad Zoarets";
-  return pageMeta(params.locale, "/programs", title, getLab(params.locale).metaDescription);
+  const page = getSite(params.locale).programs;
+  return pageMeta(params.locale, "/programs", page.metaTitle, page.metaDescription);
 }
 
 export default function Page({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
+  const locale = params.locale;
+  const page = getSite(locale).programs;
+  const labels = getSite(locale).labels;
+
   return (
-    <main id="content" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="mb-8 text-4xl font-medium tracking-tight text-fg">
-        {params.locale === "he" ? "תוכנית הטמעה" : "Team program"}
-      </h1>
-      <CatalogRows locale={params.locale} slugs={programSlugs} />
-    </main>
+    <ServiceFrame locale={locale} title={page.title} subtitle={page.subtitle} accent={accent} cta={page.cta} service="program">
+      <Prose locale={locale} text={page.intro} />
+      <section className="mt-8 max-w-2xl">
+        <AccentHeading accent={accent}>{labels.for}</AccentHeading>
+        <Prose locale={locale} text={page.audience} />
+      </section>
+      <section className="mt-8 max-w-2xl">
+        <AccentHeading accent={accent}>{labels.orgGets}</AccentHeading>
+        <BulletList locale={locale} items={page.gets} />
+      </section>
+      <section className="mt-8 max-w-2xl">
+        <AccentHeading accent={accent}>{labels.format}</AccentHeading>
+        <Prose locale={locale} text={page.format} />
+      </section>
+      <section className="mt-8 max-w-2xl">
+        <AccentHeading accent={accent}>{labels.need}</AccentHeading>
+        <Prose locale={locale} text={page.need} />
+      </section>
+    </ServiceFrame>
   );
 }
