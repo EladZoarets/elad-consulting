@@ -1,3 +1,5 @@
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import { getDict } from "@/lib/content";
 import type { Locale } from "@/lib/i18n";
 
@@ -5,19 +7,15 @@ export default function Footer({ locale }: { locale: Locale }) {
   const copy = getDict(locale).footer;
 
   return (
-    <footer className="py-10 px-6 border-t hairline">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start">
-        <div className="text-sm text-ink-400 dark:text-gray-500">{copy.rights}</div>
-        <div className="text-sm text-ink-400 dark:text-gray-500">
-          {locale === "he" ? (
-            <>
-              נבנה עם <span className="text-gold-500">AI</span> · Next.js · Tailwind
-            </>
-          ) : (
-            <>
-              Built with <span className="text-gold-500">AI</span> · Next.js · Tailwind
-            </>
-          )}
+    <footer className="border-t border-line px-4 py-10 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div className="space-y-1 text-sm text-muted">
+          <p>{copy.rights}</p>
+          <p>{copy.built}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher locale={locale} />
+          <ThemeToggle locale={locale} />
         </div>
       </div>
     </footer>

@@ -9,33 +9,24 @@ export default function Audience({ locale }: { locale: Locale }) {
   const copy = getDict(locale).audience;
 
   return (
-    <section id="audience" className="relative py-24 md:py-32 px-6 band scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <span
-            className={`text-sm font-bold text-gold-600 dark:text-gold-400 ${
-              locale === "en" ? "uppercase tracking-widest" : "tracking-wide"
-            }`}
-          >
+    <section id="audience" className="scroll-mt-24 bg-surface-2/40 px-4 py-16 sm:px-6 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <p className={`font-mono text-label text-agent ${locale === "en" ? "uppercase tracking-widest" : ""}`}>
             {copy.eyebrow}
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-ink-900 dark:text-white mt-3 mb-4 leading-tight">
-            {copy.title}
-          </h2>
-          <p className="text-lg text-ink-500 dark:text-gray-400 leading-relaxed">
+          </p>
+          <h2 className="font-display text-h2 mt-3 text-fg">{copy.title}</h2>
+          <p className="mt-4 max-w-prose text-lg text-muted">
             <LocaleText locale={locale} text={copy.lede} />
           </p>
         </div>
-
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {copy.roles.map((role, index) => {
             const Icon = icons[index] ?? Users;
             return (
-              <li key={role} className="card px-5 py-6 flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center shrink-0">
-                  <Icon size={18} className="text-gold-500" />
-                </span>
-                <span className="font-bold text-ink-800 dark:text-white leading-snug">
+              <li key={role} className="flex min-h-11 items-center gap-3 border border-line bg-surface px-4 py-4">
+                <Icon size={18} strokeWidth={1.5} className="shrink-0 text-agent" aria-hidden="true" />
+                <span className="font-semibold text-fg">
                   <LocaleText locale={locale} text={role} />
                 </span>
               </li>

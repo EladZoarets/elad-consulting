@@ -109,51 +109,51 @@ export default function Booking({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section id="booking" className="relative py-24 md:py-32 px-6 overflow-hidden scroll-mt-24">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[42rem] rounded-full bg-gold-500/[0.05] blur-[140px] pointer-events-none" />
+    <section id="booking" className="relative scroll-mt-24 overflow-hidden px-4 py-16 sm:px-6 md:py-24">
+      <div className="hidden" />
 
       <div className="max-w-3xl mx-auto relative">
         <div className="text-center mb-14">
           <span
-            className={`text-sm font-bold text-gold-600 dark:text-gold-400 ${
-              locale === "en" ? "uppercase tracking-widest" : "tracking-wide"
+            className={`font-mono text-label text-human ${
+              locale === "en" ? "uppercase tracking-widest" : ""
             }`}
           >
             {copy.eyebrow}
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-ink-900 dark:text-white mt-3 mb-4 leading-tight">
+          <h2 className="font-display text-h2 mb-4 mt-3 text-fg">
             {copy.title}
           </h2>
-          <p className="text-lg text-ink-500 dark:text-gray-400 max-w-2xl mx-auto">{copy.lede}</p>
-          <p className="text-base text-ink-500 dark:text-gray-400 max-w-2xl mx-auto mt-4">{copy.availability}</p>
+          <p className="mx-auto max-w-2xl text-lg text-muted">{copy.lede}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-muted">{copy.availability}</p>
         </div>
 
-        <div className="card p-8 md:p-10">
+        <div className="rounded-lg border border-line bg-surface p-6 md:p-8">
           {state === "sent" ? (
             <div className="min-h-[380px] flex flex-col items-center justify-center text-center gap-4">
-              <span className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <CheckCircle2 size={32} className="text-emerald-500" />
+              <span className="flex h-16 w-16 items-center justify-center rounded-md border border-agent bg-agent/15">
+                <CheckCircle2 size={32} className="text-agent" />
               </span>
-              <h3 className="text-2xl font-bold text-ink-900 dark:text-white">{copy.successTitle}</h3>
-              <p className="text-ink-500 dark:text-gray-400 max-w-sm">
+              <h3 className="font-display text-h3 text-fg">{copy.successTitle}</h3>
+              <p className="max-w-sm text-muted">
                 {copy.successBody.replace("{name}", form.name.split(" ")[0] || form.name)}
               </p>
-              <p className="text-sm text-gold-600 dark:text-gold-400 font-semibold">
+              <p className="text-sm font-semibold text-human">
                 {copy.selected}: {slots.find((slot) => slot.id === selectedSlot)?.label}
               </p>
-              <button onClick={reset} className="text-sm font-bold text-gold-600 dark:text-gold-400 hover:underline">
+              <button onClick={reset} className="min-h-11 text-sm font-semibold text-human underline">
                 {copy.another}
               </button>
             </div>
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
-                <h3 className="text-lg font-bold text-ink-900 dark:text-white mb-1">{copy.slotTitle}</h3>
-                <p className="text-sm text-ink-400 dark:text-gray-500 mb-4">{copy.slotHint}</p>
+                <h3 className="mb-1 text-lg font-semibold text-fg">{copy.slotTitle}</h3>
+                <p className="mb-4 text-sm text-muted">{copy.slotHint}</p>
                 {slots.length === 0 ? (
                   <div className="grid sm:grid-cols-2 gap-2" aria-hidden>
                     {Array.from({ length: 6 }).map((_, index) => (
-                      <div key={index} className="h-12 rounded-xl border hairline animate-pulse" />
+                      <div key={index} className="h-12 animate-pulse rounded-md border border-line-strong" />
                     ))}
                   </div>
                 ) : (
@@ -167,14 +167,14 @@ export default function Booking({ locale }: { locale: Locale }) {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setSelectedSlot(slot.id)}
-                          className={`px-4 py-3 rounded-xl text-sm font-medium border transition-all duration-200 text-start ${
+                          className={`min-h-11 rounded-md border px-4 py-3 text-start text-sm font-medium ${
                             active
-                              ? "bg-gold-500 text-ink-950 border-gold-500 shadow-glow-gold"
-                              : "border-ink-600/20 dark:border-white/10 text-ink-600 dark:text-gray-400 hover:border-gold-500/50 hover:bg-gold-500/5"
+                              ? "border-human-fill bg-human-fill text-on-human"
+                              : "border-line-strong text-muted"
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <Calendar size={15} className={active ? "text-ink-950 shrink-0" : "text-gold-500 shrink-0"} />
+                            <Calendar size={15} strokeWidth={1.5} className={active ? "shrink-0 text-on-human" : "shrink-0 text-human"} />
                             <span>{slot.label}</span>
                           </span>
                         </button>
@@ -186,7 +186,7 @@ export default function Booking({ locale }: { locale: Locale }) {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="relative">
-                  <User className="absolute start-4 top-1/2 -translate-y-1/2 text-ink-400 dark:text-gray-500 pointer-events-none" size={17} />
+                  <User className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted" size={17} />
                   <input
                     type="text"
                     required
@@ -199,7 +199,7 @@ export default function Booking({ locale }: { locale: Locale }) {
                   />
                 </div>
                 <div className="relative">
-                  <Phone className="absolute start-4 top-1/2 -translate-y-1/2 text-ink-400 dark:text-gray-500 pointer-events-none" size={17} />
+                  <Phone className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted" size={17} />
                   <input
                     type="tel"
                     required
@@ -216,7 +216,7 @@ export default function Booking({ locale }: { locale: Locale }) {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="relative">
-                  <Mail className="absolute start-4 top-1/2 -translate-y-1/2 text-ink-400 dark:text-gray-500 pointer-events-none" size={17} />
+                  <Mail className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted" size={17} />
                   <input
                     type="email"
                     required
@@ -229,7 +229,7 @@ export default function Booking({ locale }: { locale: Locale }) {
                   />
                 </div>
                 <div className="relative">
-                  <Building2 className="absolute start-4 top-1/2 -translate-y-1/2 text-ink-400 dark:text-gray-500 pointer-events-none" size={17} />
+                  <Building2 className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted" size={17} />
                   <input
                     type="text"
                     required
@@ -244,7 +244,7 @@ export default function Booking({ locale }: { locale: Locale }) {
               </div>
 
               <div className="relative">
-                <MessageSquare className="absolute start-4 top-4 text-ink-400 dark:text-gray-500 pointer-events-none" size={17} />
+                <MessageSquare className="absolute start-4 top-4 pointer-events-none text-muted" size={17} />
                 <textarea
                   rows={3}
                   placeholder={copy.message}
@@ -255,13 +255,13 @@ export default function Booking({ locale }: { locale: Locale }) {
                 />
               </div>
 
-              <div className="flex items-center gap-2 text-sm text-ink-400 dark:text-gray-500">
+              <div className="flex items-center gap-2 text-sm text-muted">
                 <Clock size={15} />
                 {copy.meta}
               </div>
 
               {state === "error" && (
-                <p role="alert" className="text-sm text-red-500">
+                <p role="alert" className="text-sm text-danger">
                   {copy.error}
                 </p>
               )}
@@ -269,7 +269,7 @@ export default function Booking({ locale }: { locale: Locale }) {
               <button
                 type="submit"
                 disabled={state === "sending" || !selectedSlot}
-                className="w-full py-4 rounded-xl bg-gold-500 text-ink-950 font-bold text-lg hover:bg-gold-400 hover:shadow-glow-gold transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-human-fill py-4 text-lg font-bold text-on-human disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {state === "sending" ? (
                   <>
@@ -285,7 +285,7 @@ export default function Booking({ locale }: { locale: Locale }) {
               </button>
 
               {!selectedSlot && (
-                <p className="text-center text-sm text-ink-400 dark:text-gray-500">{copy.needSlot}</p>
+                <p className="text-center text-sm text-muted">{copy.needSlot}</p>
               )}
             </form>
           )}
