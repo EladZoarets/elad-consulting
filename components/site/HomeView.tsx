@@ -32,9 +32,11 @@ export function HomeView({ locale }: { locale: Locale }) {
         <h1 className="max-w-[18ch] text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-fg">
           <Lines lines={headline} />
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted">
-          <LocaleText locale={locale} text={sub} />
-        </p>
+        {sub.split("\n\n").map((paragraph) => (
+          <p key={paragraph} className="mt-5 max-w-2xl text-lg text-muted">
+            <LocaleText locale={locale} text={paragraph} />
+          </p>
+        ))}
         <div className="mt-6 flex h-1 w-full max-w-xs" aria-hidden="true">
           {stageColors.map((color) => (
             <span key={color} className="h-full flex-1" style={{ background: color }} />

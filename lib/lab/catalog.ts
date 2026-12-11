@@ -353,7 +353,8 @@ const he: LabCopy = {
   fullPage: "לפרטים",
   openLabel: "פתיחת הפרטים",
   closeLabel: "סגירת הפרטים",
-  deckA: "אני אלעד זוארץ. בארגון פיתוח של כ־300 מפתחים בניתי מסלול שלם, והצוותים לא זזו. אלה ההרצאות, הסדנה, ותוכנית ההטמעה שאחר כך.",
+  deckA:
+    "אני אלעד זוארץ. בארגון פיתוח של כ-300 מפתחים בניתי תהליך פיתוח מבוסס AI מקצה לקצה. גיליתי שהאתגר הגדול אינו הטכנולוגיה, אלא השינוי הארגוני הנדרש כדי להפוך אותה לחלק משגרת העבודה.\n\nמתוך הניסיון הזה בניתי סדרת הרצאות, סדנה מעשית ותוכנית הטמעה שמטרתן להפוך את הפוטנציאל של AI לערך ארגוני אמיתי.",
   evidenceClaim: "הוספתי בדיקת כפילות. כל הבדיקות עברו. הבעיה נפתרה.",
   evidenceStop: "הייתי עוצר",
   evidenceApprove: "הייתי מאשר",
@@ -428,7 +429,8 @@ const en: LabCopy = {
   fullPage: "Details",
   openLabel: "Show details",
   closeLabel: "Hide details",
-  deckA: "I'm Elad Zoarets. In an R&D organization of about 300 developers I built a complete path. The teams did not move. These are the talks, the workshop, and the team program that came after.",
+  deckA:
+    "I'm Elad Zoarets. In an R&D organization of about 300 developers, I built an end-to-end AI-based development process. I found that the biggest challenge isn't the technology, but the organizational change needed to make it part of everyday work.\n\nFrom that experience I built a series of talks, a hands-on workshop, and an adoption program designed to turn AI's potential into real organizational value.",
   evidenceClaim: "I added a duplicate check. All tests passed. The problem is solved.",
   evidenceStop: "I would stop",
   evidenceApprove: "I would approve",
