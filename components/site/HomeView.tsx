@@ -7,7 +7,7 @@ import { VideoSlot } from "@/components/site/VideoSlot";
 import { homeArticles } from "@/lib/articles";
 import { stageColors } from "@/lib/site/paths";
 import { contactHref, getSite } from "@/lib/site-copy";
-import { CASE_VIDEO_SRC, HERO_VIDEO_SRC } from "@/lib/videos";
+import { heroVideoSources, TECHNICAL_VIDEO } from "@/lib/videos";
 import type { Locale } from "@/lib/i18n";
 
 const wayAccents = ["#3DD6F5", "#A78BFA", "#FF6A3D", "#4F7CFF"];
@@ -48,7 +48,14 @@ export function HomeView({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="mt-8">
-          <VideoSlot locale={locale} src={HERO_VIDEO_SRC} label={copy.video.heroLabel} lines={copy.video.hero} endCard={copy.video.heroEnd} />
+          <VideoSlot
+            locale={locale}
+            sources={heroVideoSources()}
+            variant="hero"
+            label={copy.video.heroLabel}
+            lines={copy.video.hero}
+            endCard={copy.video.heroEnd}
+          />
         </div>
       </section>
 
@@ -139,7 +146,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           {copy.caseStudy.cta}
         </a>
         <div id="case-video" className="mt-6 scroll-mt-24">
-          <VideoSlot locale={locale} src={CASE_VIDEO_SRC} label={copy.video.caseLabel} lines={copy.video.caseLines} />
+          <VideoSlot locale={locale} sources={TECHNICAL_VIDEO} variant="case" label={copy.video.caseLabel} lines={copy.video.caseLines} />
         </div>
       </section>
 
