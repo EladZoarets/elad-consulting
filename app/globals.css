@@ -3,39 +3,22 @@
 @tailwind utilities;
 
 /* Light is the token default. `.dark` on <html> is the site default. */
-:root {
-  --bg: 246 243 236;
-  --surface: 255 255 255;
-  --surface-2: 237 233 223;
-  --line: 217 211 197;
-  --line-strong: 122 133 148;
-  --fg: 20 23 28;
-  --muted: 74 83 96;
-  --human: 138 75 0;
-  --human-fill: 255 181 71;
-  --on-human: 13 15 18;
-  --agent: 11 106 97;
-  --agent-fill: 11 106 97;
-  --on-agent: 255 255 255;
-  --danger: 179 38 30;
-  color-scheme: light;
-}
-
+:root,
 .dark {
-  --bg: 13 15 18;
-  --surface: 21 25 32;
-  --surface-2: 28 34 43;
-  --line: 42 49 59;
-  --line-strong: 91 104 120;
-  --fg: 237 239 242;
-  --muted: 166 175 186;
-  --human: 255 181 71;
-  --human-fill: 255 181 71;
-  --on-human: 13 15 18;
-  --agent: 79 214 196;
-  --agent-fill: 79 214 196;
-  --on-agent: 13 15 18;
-  --danger: 255 138 128;
+  --bg: 13 14 17;
+  --surface: 22 24 29;
+  --surface-2: 28 31 38;
+  --line: 38 42 49;
+  --line-strong: 58 64 74;
+  --fg: 243 240 232;
+  --muted: 167 173 184;
+  --human: 184 240 58;
+  --human-fill: 184 240 58;
+  --on-human: 13 14 17;
+  --agent: 79 124 255;
+  --agent-fill: 79 124 255;
+  --on-agent: 243 240 232;
+  --danger: 255 106 61;
   color-scheme: dark;
 }
 
@@ -51,8 +34,7 @@ body {
   color: rgb(var(--fg));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: radial-gradient(rgb(var(--fg) / 0.03) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: none;
 }
 
 html[lang="he"] body {
@@ -75,7 +57,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid rgb(var(--agent));
+  outline: 2px solid rgb(var(--human-fill));
   outline-offset: 2px;
 }
 

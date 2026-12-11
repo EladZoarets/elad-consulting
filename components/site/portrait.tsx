@@ -34,7 +34,6 @@ export function Portrait({
   );
 }
 
-/** Stage still, never displayed above its 452px source. */
 export function StageStill({ alt, className }: { alt: string; className?: string }) {
   return (
     <Image

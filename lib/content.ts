@@ -162,9 +162,9 @@ export type Dictionary = {
 
 const he: Dictionary = {
   meta: {
-    title: "אלעד זוארץ | The Human Orchestrator",
+    title: "בניתי מוצר AI שאף אחד לא היה צריך · אלעד זוארץ",
     description:
-      "מניסויי AI לייצור מדיד, עם תהליכי עבודה של סוכנים שאדם מתזמר. אלעד זוארץ — הרצאות, סדנה וייעוץ לצוותי R&D ומוצר.",
+      "הרצאות, סדנה ותוכנית הטמעה. אלעד זוארץ על התפקיד האנושי בעבודת סוכנים.",
     keywords: [
       "Human Orchestrator",
       "אלעד זוארץ",
@@ -354,7 +354,7 @@ const he: Dictionary = {
     availability:
       "הזמינות שלי מוגבלת. אני עושה את זה לצד התפקיד המלא שלי, 4 שעות בשבוע, בבקרים של ימי שלישי, חמישי ושישי.",
     slotTitle: "בחירת מועד",
-    slotHint: "שיחת היכרות של 30 דקות בזום",
+    slotHint: "שיחת היכרות של 30 דקות",
     slotGroup: "מועדים פנויים",
     name: "שם מלא",
     phone: "טלפון (עם קידומת)",
@@ -366,7 +366,7 @@ const he: Dictionary = {
     emailLabel: "אימייל",
     orgLabel: "ארגון ותפקיד",
     messageLabel: "הודעה",
-    meta: "30 דקות · זום",
+    meta: "30 דקות",
     submit: "לקביעת שיחת היכרות",
     sending: "שולח...",
     needSlot: "בחרו מועד למעלה כדי להמשיך",
@@ -415,9 +415,9 @@ const he: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Elad Zoarets | The Human Orchestrator",
+    title: "I built an AI product nobody needed · Elad Zoarets",
     description:
-      "From AI experiments to measurable production, with agent workflows orchestrated by humans. Talks, a workshop, and consulting for R&D and product teams.",
+      "Talks, a workshop, and a team program. Elad Zoarets on the human role in agent work.",
     keywords: [
       "Human Orchestrator",
       "Elad Zoarets",
@@ -608,7 +608,7 @@ const en: Dictionary = {
     availability:
       "Limited availability: I do this alongside my full-time role, 4 hours a week, on Tuesday, Thursday, and Friday mornings.",
     slotTitle: "Choose a time slot",
-    slotHint: "30-minute intro call on Zoom",
+    slotHint: "A 30-minute introduction call",
     slotGroup: "Available time slots",
     name: "Full name",
     phone: "Phone (with country code)",
@@ -620,7 +620,7 @@ const en: Dictionary = {
     emailLabel: "Email address",
     orgLabel: "Organization and role",
     messageLabel: "Message",
-    meta: "30 min · Zoom",
+    meta: "30 min",
     submit: "Schedule an intro call",
     sending: "Sending...",
     needSlot: "Please select a time slot above to continue",
