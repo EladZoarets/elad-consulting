@@ -1,24 +1,39 @@
 import { notFound } from "next/navigation";
-import { CatalogRows } from "@/components/site/CatalogRows";
-import { getLab } from "@/lib/lab/catalog";
-import { programSlugs } from "@/lib/site/paths";
-import { pageMeta } from "@/lib/seo";
+import { BulletList, Prose, SectionBlock } from "@/components/site/Blocks";
+import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { getSite } from "@/lib/site-copy";
+
+const accent = "#4F7CFF";
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return {};
-  const title = params.locale === "he" ? "תוכנית הטמעה · אלעד זוארץ" : "Team program · Elad Zoarets";
-  return pageMeta(params.locale, "/programs", title, getLab(params.locale).metaDescription);
+  const page = getSite(params.locale).programs;
+  return pageMeta(params.locale, "/programs", page.metaTitle, page.metaDescription);
 }
 
 export default function Page({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
+  const locale = params.locale;
+  const page = getSite(locale).programs;
+  const labels = getSite(locale).labels;
+
   return (
-    <main id="content" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="mb-8 text-4xl font-medium tracking-tight text-fg">
-        {params.locale === "he" ? "תוכנית הטמעה" : "Team program"}
-      </h1>
-      <CatalogRows locale={params.locale} slugs={programSlugs} />
-    </main>
+    <ServiceFrame locale={locale} title={page.title} subtitle={page.subtitle} accent={accent} cta={page.cta} service="program">
+      <Prose locale={locale} text={page.intro} />
+      <SectionBlock accent={accent} index={1} title={labels.for} panel>
+        <Prose locale={locale} text={page.audience} />
+      </SectionBlock>
+      <SectionBlock accent={accent} index={2} title={labels.orgGets}>
+        <BulletList locale={locale} items={page.gets} />
+      </SectionBlock>
+      <SectionBlock accent={accent} index={3} title={labels.format} panel>
+        <Prose locale={locale} text={page.format} />
+      </SectionBlock>
+      <SectionBlock accent={accent} index={4} title={labels.need} panel>
+        <Prose locale={locale} text={page.need} />
+      </SectionBlock>
+    </ServiceFrame>
   );
 }

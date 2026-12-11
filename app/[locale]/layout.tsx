@@ -5,8 +5,8 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../globals.css";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { getDict } from "@/lib/content";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { getSite } from "@/lib/site-copy";
 
 const site = "https://elad-consulting.com";
 
@@ -18,12 +18,11 @@ export const dynamicParams = false;
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const locale: Locale = isLocale(params.locale) ? params.locale : "he";
-  const { meta } = getDict(locale);
+  const meta = getSite(locale).meta;
 
   return {
     title: meta.title,
     description: meta.description,
-    keywords: meta.keywords,
     authors: [{ name: "Elad Zoarets", url: site }],
     metadataBase: new URL(site),
     alternates: {
@@ -38,8 +37,8 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
       title: meta.title,
       description: meta.description,
       type: "website",
-      locale: meta.ogLocale,
-      alternateLocale: [meta.ogAlternate],
+      locale: locale === "he" ? "he_IL" : "en_US",
+      alternateLocale: [locale === "he" ? "en_US" : "he_IL"],
       siteName: "Elad Zoarets",
       url: `${site}/${locale}`,
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: meta.title }],
@@ -63,7 +62,7 @@ export default function LocaleLayout({
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   const dir = locale === "he" ? "rtl" : "ltr";
-  const skip = getDict(locale).a11y.skip;
+  const skip = locale === "he" ? "דלג לתוכן" : "Skip to content";
 
   return (
     <html lang={locale} dir={dir} className="dark" suppressHydrationWarning>
@@ -78,10 +77,11 @@ export default function LocaleLayout({
                 document.addEventListener('DOMContentLoaded', function () {
                   var path = location.pathname.replace(/^\\/(he|en)/, '');
                   var hash = location.hash || '';
+                  var search = location.search || '';
                   document.querySelectorAll('[data-locale-switch]').forEach(function (anchor) {
                     var code = anchor.getAttribute('data-locale-switch');
                     if (!code) return;
-                    anchor.setAttribute('href', '/' + code + path + hash);
+                    anchor.setAttribute('href', '/' + code + path + search + hash);
                   });
                   var here = location.pathname;
                   document.querySelectorAll('[data-nav]').forEach(function (anchor) {

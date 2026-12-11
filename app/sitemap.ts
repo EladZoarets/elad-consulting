@@ -1,8 +1,20 @@
 import { MetadataRoute } from "next";
-import { allOfferingPaths } from "@/lib/site/paths";
+import { getSite } from "@/lib/site-copy";
 
 const site = "https://elad-consulting.com";
-const paths = ["", "/talks", "/workshops", "/programs", ...allOfferingPaths];
+
+const paths = [
+  "",
+  "/talks",
+  ...getSite("he").talks.map((talk) => `/talks/${talk.slug}`),
+  "/workshops",
+  "/advisory",
+  "/programs",
+  "/perspectives",
+  "/about",
+  "/organizers",
+  "/contact",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-11");
