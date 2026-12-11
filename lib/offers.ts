@@ -71,8 +71,8 @@ const offers: Record<Locale, Record<OfferSlug, Offer>> = {
           body: "Engineer the workflow, not just the prompt. לולאת Observe, Reason, Act, Verify, ולמה מתחילים בקטן.",
         },
         {
-          label: "המתזמר",
-          body: "The Human Orchestrator. ממפקח למתזמר, ושער האישור האנושי בקו הייצור.",
+          label: "האורקסטרייטור",
+          body: "The Human Orchestrator. ממפקח לאורקסטרייטור אנושי, ושער האישור האנושי בקו הייצור.",
         },
       ],
       prereqTitle: "דרישות מקדימות",

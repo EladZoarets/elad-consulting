@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frank_Ruhl_Libre, IBM_Plex_Mono, IBM_Plex_Sans_Hebrew } from "next/font/google";
+import { Heebo, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/Footer";
@@ -7,20 +7,14 @@ import Navbar from "@/components/Navbar";
 import { getDict } from "@/lib/content";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 
-const display = Frank_Ruhl_Libre({
-  subsets: ["hebrew", "latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = IBM_Plex_Sans_Hebrew({
+const sans = Heebo({
   subsets: ["hebrew", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono",
@@ -92,14 +86,8 @@ export default function LocaleLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                try {
-                  var theme = localStorage.getItem('theme') || 'dark';
-                  var dark = theme !== 'light';
-                  document.documentElement.classList.toggle('dark', dark);
-                  document.documentElement.classList.toggle('light', !dark);
-                } catch (e) {
-                  document.documentElement.classList.add('dark');
-                }
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
                 document.addEventListener('DOMContentLoaded', function () {
                   var path = location.pathname.replace(/^\\/(he|en)/, '');
                   var hash = location.hash || '';
@@ -122,7 +110,7 @@ export default function LocaleLayout({
           }}
         />
       </head>
-      <body className={`${display.variable} ${sans.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}>
         <a className="skip-link" href="#content">
           {skip}
         </a>
