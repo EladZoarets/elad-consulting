@@ -91,9 +91,13 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
           <p className="text-xl font-medium leading-snug text-fg">
             <Lines lines={item.lines} />
           </p>
-          <p className="mt-4 text-sm text-muted">{item.audience}</p>
+          <p className="mt-4 text-sm text-muted">
+            <LocaleText locale={locale} text={item.audience} />
+          </p>
           <p className="mt-2 text-sm text-muted">{item.duration}</p>
-          <p className="mt-4 text-sm text-fg">{item.home}</p>
+          <p className="mt-4 text-sm text-fg">
+            <LocaleText locale={locale} text={item.home} />
+          </p>
           <a href={bookHref} className="mt-6 inline-flex min-h-11 items-center bg-human-fill px-4 font-semibold text-on-human">
             {copy.bookTalk}
           </a>

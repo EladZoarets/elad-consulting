@@ -87,13 +87,9 @@ export function Trace({ locale }: { locale: Locale }) {
                   }}
                   aria-hidden="true"
                 />
-                <span>
-                  <span
-                    className="block font-medium"
-                    dir="ltr"
-                    style={{ color: ink, textShadow: on ? `0 0 12px ${color}` : undefined }}
-                  >
-                    {step.title}
+                <span className="min-w-0">
+                  <span className="block font-medium" style={{ color: ink, textShadow: on ? `0 0 12px ${color}` : undefined }}>
+                    <bdi dir="ltr">{step.title}</bdi>
                   </span>
                   <span className="block text-sm text-muted">
                     <LocaleText locale={locale} text={step.evidence} />
