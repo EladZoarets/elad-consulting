@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, GitBranch, Laptop, Lightbulb } from "lucide-react";
+import { ArrowRight, Compass, GitBranch, Laptop, Lightbulb, Mail } from "lucide-react";
 import { LocaleText } from "@/components/MixedText";
 import type { Bullet, Talk } from "@/lib/content";
 import { getDict } from "@/lib/content";
@@ -142,7 +142,8 @@ function TalkCard({ talk, featured = false, locale }: { talk: Talk; featured?: b
 }
 
 export default function Speaking({ locale }: { locale: Locale }) {
-  const copy = getDict(locale).speaking;
+  const { speaking: copy, contact } = getDict(locale);
+  const email = contact.links.find(({ href }) => href.startsWith("mailto:"));
   const [featured, ...rest] = copy.talks;
 
   return (
@@ -199,13 +200,24 @@ export default function Speaking({ locale }: { locale: Locale }) {
                 ))}
               </div>
             </div>
-            <a
-              href="#booking"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold-500 text-ink-950 font-bold hover:bg-gold-400 hover:shadow-glow-gold transition-all shrink-0"
-            >
-              {copy.ctaButton}
-              <ArrowRight size={16} className="rtl:rotate-180" />
-            </a>
+            <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+              {email && (
+                <a
+                  href={`${email.href}?subject=${encodeURIComponent(copy.emailSubject)}`}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold-500 text-ink-950 font-bold hover:bg-gold-400 hover:shadow-glow-gold transition-all"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  {copy.emailButton}
+                </a>
+              )}
+              <a
+                href="#booking"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border hairline text-ink-900 dark:text-white font-bold hover:border-gold-500 transition-all"
+              >
+                {copy.ctaButton}
+                <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
