@@ -16,6 +16,9 @@ export const offeringAccent: Record<string, string> = {
 
 export const stageColors = ["#3DD6F5", "#A78BFA", "#FF6A3D", "#4F7CFF", "#B8F03A"] as const;
 
+/** Rest tones stay on the same hue and still clear WCAG AA on #0D0E11. Blue stays full because dimming it drops under 4.5:1. */
+export const stageRest = ["#36B8D3", "#9078D7", "#DB5C36", "#4F7CFF", "#9ECE34"] as const;
+
 export const talkSlugs = ["nobody-needed", "engineer-the-workflow", "human-orchestrator"];
 export const workshopSlugs = ["build-a-real-agent"];
 export const programSlugs = ["team-enablement"];

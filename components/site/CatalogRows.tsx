@@ -9,7 +9,15 @@ export function CatalogRows({ locale, slugs }: { locale: Locale; slugs?: string[
   return (
     <div className="border-t border-line">
       {items.map((item) => (
-        <Row key={item.slug} locale={locale} item={item} fullPage={copy.fullPage} forHeading={copy.forHeading} homeHeading={copy.homeHeading} />
+        <Row
+          key={item.slug}
+          locale={locale}
+          item={item}
+          index={copy.offerings.findIndex((offer) => offer.slug === item.slug)}
+          fullPage={copy.fullPage}
+          forHeading={copy.forHeading}
+          homeHeading={copy.homeHeading}
+        />
       ))}
     </div>
   );
@@ -18,25 +26,32 @@ export function CatalogRows({ locale, slugs }: { locale: Locale; slugs?: string[
 function Row({
   locale,
   item,
+  index,
   fullPage,
   forHeading,
   homeHeading,
 }: {
   locale: Locale;
   item: Offering;
+  index: number;
   fullPage: string;
   forHeading: string;
   homeHeading: string;
 }) {
   const accent = offeringAccent[item.slug];
   const href = `/${locale}${offeringPath[item.slug]}`;
+  const number = String(index + 1).padStart(2, "0");
   return (
     <article
       className="grid gap-6 border-b border-line py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12"
-      style={{ borderInlineStart: `3px solid ${accent}` }}
+      style={{ borderInlineStart: `4px solid ${accent}` }}
     >
-      <div className="ps-4">
-        <h3 className="text-3xl font-medium leading-tight tracking-tight text-fg sm:text-4xl">
+      <div className="ps-5">
+        <p className="font-mono text-sm font-medium" style={{ color: accent }}>
+          <span className="me-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: accent }} aria-hidden="true" />
+          <bdi dir="ltr">{number}</bdi>
+        </p>
+        <h3 className="mt-2 text-3xl font-medium leading-tight tracking-tight text-fg sm:text-4xl">
           <Lines lines={item.lines} />
         </h3>
         <p className="mt-3 text-sm text-muted">

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Portrait } from "@/components/site/portrait";
 import { getLab } from "@/lib/lab/catalog";
-import { stageColors } from "@/lib/site/paths";
+import { stageColors, stageRest } from "@/lib/site/paths";
 import type { Locale } from "@/lib/i18n";
 
 type Phase = "idle" | "to-gate" | "gate" | "to-done" | "done";
@@ -91,16 +91,27 @@ export function Trace({ locale }: { locale: Locale }) {
           {trace.steps.map((step, index) => {
             const color = stageColors[index];
             const on = lit(index) || (phase === "gate" && index === 2);
+            const ink = on ? color : stageRest[index];
             return (
               <li key={step.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-line py-3">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: on ? color : "#262A31" }} aria-hidden="true" />
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{
+                    background: ink,
+                    boxShadow: on ? `0 0 10px ${color}` : undefined,
+                  }}
+                  aria-hidden="true"
+                />
                 <span>
-                  <span className="block font-medium" style={{ color: on ? color : "#F3F0E8" }}>
+                  <span
+                    className="block font-medium"
+                    style={{ color: ink, textShadow: on ? `0 0 12px ${color}` : undefined }}
+                  >
                     {step.title}
                   </span>
                   <span className="block text-sm text-muted">{step.evidence}</span>
                 </span>
-                <span className="font-mono text-xs" style={{ color: on ? color : "#A7ADB8" }}>
+                <span className="font-mono text-xs" style={{ color: ink }}>
                   {label(index)}
                 </span>
               </li>

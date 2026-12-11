@@ -33,11 +33,17 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
           </div>
           <blockquote className="mt-8 max-w-xl text-2xl font-medium leading-snug text-fg">{item.pull}</blockquote>
           <section className="mt-10 max-w-2xl">
-            <h2 className="text-2xl font-medium text-fg">{copy.forHeading}</h2>
+            <h2 className="flex items-center gap-3 text-2xl font-medium text-fg">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
+              {copy.forHeading}
+            </h2>
             <p className="mt-3 text-lg text-muted">{item.audience}</p>
           </section>
           <section className="mt-8 max-w-2xl">
-            <h2 className="text-2xl font-medium text-fg">{copy.homeHeading}</h2>
+            <h2 className="flex items-center gap-3 text-2xl font-medium text-fg">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
+              {copy.homeHeading}
+            </h2>
             <ul className="mt-3 list-disc space-y-2 ps-5 text-lg text-muted">
               {item.takeaways.map((point) => (
                 <li key={point}>{point}</li>
@@ -45,7 +51,10 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
             </ul>
           </section>
           <section className="mt-8 max-w-2xl">
-            <h2 className="text-2xl font-medium text-fg">{copy.structureHeading}</h2>
+            <h2 className="flex items-center gap-3 text-2xl font-medium text-fg">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
+              {copy.structureHeading}
+            </h2>
             <ol className="mt-3 space-y-3">
               {item.structure.map((step) => (
                 <li key={step.label}>
@@ -65,7 +74,7 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
             </a>
           </p>
         </div>
-        <aside className="hidden border-s border-line ps-5 lg:sticky lg:top-24 lg:block">
+        <aside className="hidden border-t-4 ps-5 lg:sticky lg:top-24 lg:block" style={{ borderTopColor: accent }}>
           <p className="text-xl font-medium leading-snug text-fg">
             <Lines lines={item.lines} />
           </p>
@@ -77,7 +86,7 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
           </a>
         </aside>
       </article>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg p-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 bg-bg p-3 lg:hidden" style={{ borderTopColor: accent }}>
         <a href={bookHref} className="flex min-h-11 items-center justify-center bg-human-fill font-semibold text-on-human">
           {copy.bookTalk}
         </a>

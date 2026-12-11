@@ -6,6 +6,7 @@ import { CatalogRows } from "@/components/site/CatalogRows";
 import { Lines } from "@/components/site/Lines";
 import { Trace } from "@/components/site/Trace";
 import { getLab } from "@/lib/lab/catalog";
+import { stageColors } from "@/lib/site/paths";
 import type { Locale } from "@/lib/i18n";
 
 export function HomeView({ locale }: { locale: Locale }) {
@@ -34,6 +35,11 @@ export function HomeView({ locale }: { locale: Locale }) {
         <p className="mt-5 max-w-2xl text-lg text-muted">
           <MixedText text={sub} />
         </p>
+        <div className="mt-6 flex h-1 w-full max-w-xs" aria-hidden="true">
+          {stageColors.map((color) => (
+            <span key={color} className="h-full flex-1" style={{ background: color }} />
+          ))}
+        </div>
         <Trace locale={locale} />
       </section>
 
