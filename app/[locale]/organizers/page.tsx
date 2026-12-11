@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { LocaleText } from "@/components/MixedText";
+import { SectionBlock } from "@/components/site/Blocks";
 import { CopyBio } from "@/components/site/CopyBio";
 import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
@@ -29,8 +30,7 @@ export default function Page({ params }: { params: { locale: string } }) {
         <CopyBio locale={locale} label={page.shortLabel} text={page.shortBio} copyLabel={page.copy} />
         <CopyBio locale={locale} label={page.longLabel} text={page.longBio} copyLabel={page.copy} />
       </div>
-      <section className="mt-10 max-w-2xl">
-        <h2 className="text-2xl font-medium text-fg">{page.topicsLabel}</h2>
+      <SectionBlock accent={accent} index={1} title={page.topicsLabel}>
         <ul className="mt-3 space-y-2 text-lg">
           {talks.map((talk) => (
             <li key={talk.slug}>
@@ -40,13 +40,12 @@ export default function Page({ params }: { params: { locale: string } }) {
             </li>
           ))}
         </ul>
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <h2 className="text-2xl font-medium text-fg">{page.formatsLabel}</h2>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={2} title={page.formatsLabel} panel>
         <p className="mt-3 text-lg text-muted">
           <LocaleText locale={locale} text={page.formats} />
         </p>
-      </section>
+      </SectionBlock>
     </ServiceFrame>
   );
 }

@@ -7,7 +7,7 @@ import { VideoSlot } from "@/components/site/VideoSlot";
 import { homeArticles } from "@/lib/articles";
 import { stageColors } from "@/lib/site/paths";
 import { contactHref, getSite } from "@/lib/site-copy";
-import { heroVideoSources, TECHNICAL_VIDEO } from "@/lib/videos";
+import { HERO_TALKING_CAPTIONS, HERO_TALKING_VIDEO, heroVideoSources, TECHNICAL_VIDEO } from "@/lib/videos";
 import type { Locale } from "@/lib/i18n";
 
 const wayAccents = ["#3DD6F5", "#A78BFA", "#FF6A3D", "#4F7CFF"];
@@ -15,6 +15,7 @@ const topicAccents = ["#3DD6F5", "#4F7CFF", "#B8F03A"];
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = getSite(locale);
+  const talkingCaptions = HERO_TALKING_VIDEO ? HERO_TALKING_CAPTIONS[locale] : undefined;
 
   return (
     <main id="content">
@@ -53,8 +54,8 @@ export function HomeView({ locale }: { locale: Locale }) {
             sources={heroVideoSources()}
             variant="hero"
             label={copy.video.heroLabel}
-            lines={copy.video.hero}
-            endCard={copy.video.heroEnd}
+            lines={talkingCaptions?.lines}
+            endCard={talkingCaptions?.end}
           />
         </div>
       </section>

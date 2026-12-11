@@ -192,8 +192,16 @@ export type SiteCopy = {
     intro: string;
     interest: string;
     options: { id: ServiceId; label: string }[];
+    name: string;
+    org: string;
+    role: string;
+    email: string;
+    phone: string;
+    audience: string;
+    timing: string;
     messageLabel: string;
     messagePlaceholder: string;
+    fieldErrors: { name: string; org: string; email: string };
     submit: string;
     success: string;
     error: string;
@@ -202,8 +210,6 @@ export type SiteCopy = {
   video: {
     heroLabel: string;
     caseLabel: string;
-    hero: string[];
-    heroEnd: string;
     caseLines: string[];
   };
 };
@@ -248,7 +254,7 @@ const he: SiteCopy = {
   hero: {
     eyebrow: "AI Transformation, Agentic Engineering ועתיד העבודה",
     title: "AI לא רק מאיץ את העבודה. הוא משנה אותה.",
-    p1: "אני אלעד זוארץ. בארגון פיתוח של כ-300 מפתחים בניתי תהליך פיתוח מבוסס AI מקצה לקצה. גיליתי שהאתגר הגדול אינו הטכנולוגיה, אלא השינוי הארגוני הנדרש כדי להפוך אותה לחלק משגרת העבודה.",
+    p1: "בארגון פיתוח של כ-300 מפתחים בניתי תהליך פיתוח מבוסס AI מקצה לקצה. גיליתי שהאתגר הגדול אינו הטכנולוגיה, אלא השינוי הארגוני הנדרש כדי להפוך אותה לחלק משגרת העבודה.",
     p2: "מתוך הניסיון הזה אני מציע הרצאות, סדנאות מעשיות, ייעוץ להנהלות ותוכניות הטמעה שמטרתם להפוך את הפוטנציאל של AI לערך ארגוני אמיתי.",
     primary: "הרצאות, סדנאות וייעוץ",
     secondary: "לשיחה קצרה",
@@ -603,6 +609,18 @@ const he: SiteCopy = {
       { id: "program", label: "תוכנית הטמעה" },
       { id: "unsure", label: "עוד לא בטוחים" },
     ],
+    name: "שם מלא (חובה)",
+    org: "ארגון (חובה)",
+    role: "תפקיד",
+    email: "אימייל (חובה)",
+    phone: "טלפון (לא חובה)",
+    audience: "גודל הקהל או הצוות, בערך",
+    timing: "מועד משוער",
+    fieldErrors: {
+      name: "חסר שם",
+      org: "חסר שם הארגון",
+      email: "כתובת המייל לא נראית תקינה",
+    },
     messageLabel: "ספרו בקצרה",
     messagePlaceholder: "למשל: יום עיון להנהלה, כ-40 משתתפים, מרץ",
     submit: "שליחה",
@@ -613,15 +631,6 @@ const he: SiteCopy = {
   video: {
     heroLabel: "הסרטון הראשי",
     caseLabel: "הסרטון המקצועי",
-    hero: [
-      "(0:00 עד 0:05) AI לא רק מאיץ את העבודה. הוא משנה אותה.",
-      "(0:05 עד 0:15) אני אלעד זוארץ. בארגון פיתוח של כ-300 מפתחים בניתי תהליך שבו Agents מבצעים את העבודה, ואנשים מגדירים, מאשרים ומחליטים.",
-      "(0:15 עד 0:26) גיליתי שהאתגר האמיתי מתחיל אחרי שהטכנולוגיה עובדת. כשמכונה מתחילה לבצע עבודה, משתנים התפקידים, מבנה הצוותים והדרך שבה נוצר ערך.",
-      "(0:26 עד 0:36) רוב הארגונים כבר משתמשים ב-AI. אבל יותר פעילות אינה בהכרח יותר ערך. השאלה היא איך הופכים יכולת טכנולוגית לשינוי בדרך שבה הארגון עובד.",
-      "(0:36 עד 0:48) את זה אני מביא לארגונים: הרצאות שמשנות את נקודת המבט, סדנאות שמחברות עקרונות לעבודה היומיומית, ייעוץ להנהלות ותוכניות הטמעה.",
-      "(0:48 עד 0:56) היכולות של AI משתנות במהירות. השאלה היא אם הארגון שלכם משתנה באותו הקצב. בואו נדבר.",
-    ],
-    heroEnd: "אלעד זוארץ | הרצאות, סדנאות, ייעוץ, תוכניות הטמעה",
     caseLines: [
       "בניתי תהליך שבו Agents כותבים קוד. השאלה שלי: על מה אפשר לסמוך?",
       "הכול מתחיל בצורך עסקי, לא בפרומפט.",
@@ -677,7 +686,7 @@ const en: SiteCopy = {
   hero: {
     eyebrow: "AI Transformation, Agentic Engineering and the Future of Work",
     title: "AI doesn't just speed up work. It changes it.",
-    p1: "I'm Elad Zoarets. In an R&D organization of about 300 developers, I built an end-to-end, AI-based development process. What I learned is that the hardest part isn't the technology. It's the organizational change it takes to make that technology part of how people work every day.",
+    p1: "In an R&D organization of about 300 developers, I built an end-to-end, AI-based development process. What I learned is that the hardest part isn't the technology. It's the organizational change it takes to make that technology part of how people work every day.",
     p2: "Drawing on that experience, I offer talks, hands-on workshops, leadership advisory and adoption programs, all aimed at turning AI's potential into real value for organizations.",
     primary: "Talks, workshops and advisory",
     secondary: "Let's talk",
@@ -1033,6 +1042,18 @@ const en: SiteCopy = {
       { id: "program", label: "Adoption program" },
       { id: "unsure", label: "Not sure yet" },
     ],
+    name: "Full name (required)",
+    org: "Organization (required)",
+    role: "Role",
+    email: "Email (required)",
+    phone: "Phone (optional)",
+    audience: "Approximate audience or team size",
+    timing: "Rough timing",
+    fieldErrors: {
+      name: "Please enter your name",
+      org: "Please enter your organization",
+      email: "That email address doesn't look right",
+    },
     messageLabel: "Anything else",
     messagePlaceholder: "For example: a leadership offsite, about 40 people, March",
     submit: "Send",
@@ -1043,15 +1064,6 @@ const en: SiteCopy = {
   video: {
     heroLabel: "Main video",
     caseLabel: "Technical video",
-    hero: [
-      "AI doesn't just speed up work. It changes it.",
-      "I'm Elad Zoarets. In an R&D organization of about 300 developers, I built a process where Agents do the work, and people define, approve and decide.",
-      "I found that the real challenge starts once the technology works. When machines start doing work, roles, team structures and the way value is created all change.",
-      "Most organizations already use AI. But more activity isn't necessarily more value. The question is how to turn technological capability into a change in how the organization works.",
-      "That's what I bring to organizations: talks that shift perspective, workshops that connect principles to daily work, leadership advisory and adoption programs.",
-      "AI capabilities are changing fast. The question is whether your organization is changing at the same pace. Let's talk.",
-    ],
-    heroEnd: "Elad Zoarets | Talks, workshops, advisory, adoption programs",
     caseLines: [
       "I built a process where Agents write code. My question: what can we trust?",
       "It all starts with a business need, not a prompt.",

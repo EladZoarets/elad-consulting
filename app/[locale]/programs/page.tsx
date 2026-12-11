@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { AccentHeading, BulletList, Prose } from "@/components/site/Blocks";
+import { BulletList, Prose, SectionBlock } from "@/components/site/Blocks";
 import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -22,22 +22,18 @@ export default function Page({ params }: { params: { locale: string } }) {
   return (
     <ServiceFrame locale={locale} title={page.title} subtitle={page.subtitle} accent={accent} cta={page.cta} service="program">
       <Prose locale={locale} text={page.intro} />
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.for}</AccentHeading>
+      <SectionBlock accent={accent} index={1} title={labels.for} panel>
         <Prose locale={locale} text={page.audience} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.orgGets}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={2} title={labels.orgGets}>
         <BulletList locale={locale} items={page.gets} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.format}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={3} title={labels.format} panel>
         <Prose locale={locale} text={page.format} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.need}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={4} title={labels.need} panel>
         <Prose locale={locale} text={page.need} />
-      </section>
+      </SectionBlock>
     </ServiceFrame>
   );
 }

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { LocaleText } from "@/components/MixedText";
-import { AccentHeading, BulletList, Prose } from "@/components/site/Blocks";
+import { BulletList, Prose, SectionBlock } from "@/components/site/Blocks";
 import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale, locales } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -44,17 +44,14 @@ export default function Page({ params }: { params: { locale: string; slug: strin
       cta={getSite(locale).talkCta}
       service="talk"
     >
-      <section className="mt-10 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.why}</AccentHeading>
+      <SectionBlock accent={accent} index={1} title={labels.why}>
         <Prose locale={locale} text={talk.why} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.for}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={2} title={labels.for} panel>
         <Prose locale={locale} text={talk.audience} />
-      </section>
+      </SectionBlock>
       {talk.outline ? (
-        <section className="mt-8 max-w-2xl">
-          <AccentHeading accent={accent}>{labels.outline}</AccentHeading>
+        <SectionBlock accent={accent} index={3} title={labels.outline}>
           <ol className="mt-3 list-decimal space-y-2 ps-5 text-lg text-muted">
             {talk.outline.map((step) => (
               <li key={step}>
@@ -62,17 +59,15 @@ export default function Page({ params }: { params: { locale: string; slug: strin
               </li>
             ))}
           </ol>
-        </section>
+        </SectionBlock>
       ) : null}
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.take}</AccentHeading>
+      <SectionBlock accent={accent} index={talk.outline ? 4 : 3} title={labels.take}>
         <BulletList locale={locale} items={talk.take} />
-      </section>
+      </SectionBlock>
       {talk.format ? (
-        <section className="mt-8 max-w-2xl">
-          <AccentHeading accent={accent}>{labels.format}</AccentHeading>
+        <SectionBlock accent={accent} index={talk.outline ? 5 : 4} title={labels.format} panel>
           <Prose locale={locale} text={talk.format} />
-        </section>
+        </SectionBlock>
       ) : null}
     </ServiceFrame>
   );

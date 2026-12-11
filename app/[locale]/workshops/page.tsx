@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { LocaleText } from "@/components/MixedText";
-import { AccentHeading, BulletList, Prose } from "@/components/site/Blocks";
+import { BulletList, Prose, SectionBlock } from "@/components/site/Blocks";
 import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -25,25 +25,22 @@ export default function Page({ params }: { params: { locale: string } }) {
       <p className="mt-4 max-w-2xl text-lg text-muted">
         <LocaleText locale={locale} text={page.intro} />
       </p>
-      <h2 className="mt-10 text-3xl font-medium tracking-tight text-fg">
+      <h2 className="mt-10 flex items-center gap-3 text-3xl font-medium tracking-tight text-fg">
+        <span className="h-2.5 w-2.5 shrink-0" style={{ background: accent }} aria-hidden="true" />
         <LocaleText locale={locale} text={page.name} />
       </h2>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.whyWorth}</AccentHeading>
+      <SectionBlock accent={accent} index={1} title={labels.whyWorth}>
         <Prose locale={locale} text={page.why} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.for}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={2} title={labels.for} panel>
         <Prose locale={locale} text={page.audience} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.participants}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={3} title={labels.participants}>
         <BulletList locale={locale} items={page.gets} />
-      </section>
-      <section className="mt-8 max-w-2xl">
-        <AccentHeading accent={accent}>{labels.format}</AccentHeading>
+      </SectionBlock>
+      <SectionBlock accent={accent} index={4} title={labels.format} panel>
         <Prose locale={locale} text={page.format} />
-      </section>
+      </SectionBlock>
     </ServiceFrame>
   );
 }

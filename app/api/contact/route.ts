@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSite } from "@/lib/site-copy";
+import type { Locale } from "@/lib/i18n";
 
 // Booking mail is sent with Resend over HTTPS so this route can run on Vercel.
 // The previous path shelled out to the `gog` CLI and, on failure, wrote JSON under
@@ -105,68 +107,46 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { name, email, phone, org, message, slot, slotDate, slotTime, slotDay, locale } = body;
+    const locale: Locale = body.locale === "en" ? "en" : "he";
+    const messages = getSite(locale).contact.fieldErrors;
+    const name = singleLine(body.name).slice(0, 200);
+    const org = singleLine(body.org).slice(0, 200);
+    const email = singleLine(body.email).slice(0, 200);
+    const phone = singleLine(body.phone).slice(0, 50);
+    const role = singleLine(body.role).slice(0, 200);
+    const audience = singleLine(body.audience).slice(0, 200);
+    const timing = singleLine(body.timing).slice(0, 200);
+    const interest = singleLine(body.interest).slice(0, 200);
+    const message = String(body.message ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim()
+      .slice(0, 5000);
 
-    if (!name || !email || !phone || !org) {
-      return NextResponse.json(
-        { ok: false, error: "Missing required fields (name, email, phone, org)" },
-        { status: 400 }
-      );
+    const errors: { name?: string; org?: string; email?: string } = {};
+    if (!name) errors.name = messages.name;
+    if (!org) errors.org = messages.org;
+    if (!replyToAddress(email)) errors.email = messages.email;
+    if (errors.name || errors.org || errors.email) {
+      return NextResponse.json({ ok: false, errors }, { status: 400 });
     }
 
-    if (!slot) {
-      return NextResponse.json(
-        { ok: false, error: "No time slot selected" },
-        { status: 400 }
-      );
-    }
-
-    if (
-      name.length > 200 ||
-      email.length > 200 ||
-      phone.length > 50 ||
-      org.length > 200 ||
-      (message && message.length > 5000)
-    ) {
-      return NextResponse.json(
-        { ok: false, error: "Input too long" },
-        { status: 400 }
-      );
-    }
-
-    const subject = `🎤 Booking: ${singleLine(name)} — ${singleLine(slot)}`;
+    const subject = `Booking: ${name}`;
     const lines = [
       `New booking request from elad-consulting.com`,
       ``,
-      `═══════════════════════════════════════`,
-      `📅 SELECTED SLOT`,
-      `═══════════════════════════════════════`,
-      `Time: ${slot}`,
-    ];
-    if (slotDate) lines.push(`Date: ${slotDate}`);
-    if (slotDay) lines.push(`Day: ${slotDay}`);
-    if (slotTime) lines.push(`Hour: ${slotTime}`);
-    if (locale === "he" || locale === "en") lines.push(`Language: ${locale}`);
-    lines.push(
-      ``,
-      `═══════════════════════════════════════`,
-      `👤 CONTACT DETAILS`,
-      `═══════════════════════════════════════`,
+      `Language: ${locale}`,
       `Name: ${name}`,
+      `Organization: ${org}`,
+      `Role: ${role}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
-      `Organization: ${org}`,
-      ``
-    );
-    if (message) {
-      lines.push(
-        `═══════════════════════════════════════`,
-        `💬 MESSAGE`,
-        `═══════════════════════════════════════`,
-        ``
-      );
-      lines.push(message);
-    }
+      `Interest: ${interest}`,
+      `Audience or team size: ${audience}`,
+      `Timing: ${timing}`,
+      ``,
+      `Message:`,
+      message,
+    ];
 
     const emailBody = lines.join("\n");
 

@@ -16,7 +16,7 @@ export function VideoSlot({
   sources: VideoSources;
   variant: "hero" | "case";
   label: string;
-  lines: string[];
+  lines?: readonly string[];
   endCard?: string;
 }) {
   return (
@@ -27,13 +27,15 @@ export function VideoSlot({
         ))}
       </div>
       <Film sources={sources} variant={variant} locale={locale} label={label} />
-      <ol className="space-y-3 px-5 py-5 text-base leading-relaxed text-fg sm:px-8">
-        {lines.map((line) => (
-          <li key={line}>
-            <LocaleText locale={locale} text={line} />
-          </li>
-        ))}
-      </ol>
+      {lines && lines.length > 0 ? (
+        <ol className="space-y-3 px-5 py-5 text-base leading-relaxed text-fg sm:px-8">
+          {lines.map((line) => (
+            <li key={line}>
+              <LocaleText locale={locale} text={line} />
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {endCard ? (
         <p className="border-t border-line px-5 py-4 text-base font-medium text-fg sm:px-8">
           <LocaleText locale={locale} text={endCard} />
