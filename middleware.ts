@@ -4,6 +4,22 @@ import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
 const COOKIE = "locale";
 const YEAR = 60 * 60 * 24 * 365;
 
+/** Locale-less public pages. Each redirects to the same path under Hebrew. */
+const HEBREW_PATHS = new Set([
+  "/contact",
+  "/talks",
+  "/talks/the-real-challenge",
+  "/talks/engineer-the-workflow",
+  "/talks/human-orchestrator",
+  "/talks/future-of-work",
+  "/workshops",
+  "/advisory",
+  "/programs",
+  "/perspectives",
+  "/about",
+  "/organizers",
+]);
+
 function languageQuality(header: string, prefix: string): number | null {
   let best: number | null = null;
   for (const part of header.split(",")) {
@@ -52,6 +68,12 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}`;
     return withLocaleCookie(NextResponse.redirect(url), locale);
+  }
+
+  if (HEBREW_PATHS.has(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/he${pathname}`;
+    return withLocaleCookie(NextResponse.redirect(url, 308), "he");
   }
 
   return NextResponse.next();
