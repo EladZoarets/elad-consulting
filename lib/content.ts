@@ -86,6 +86,8 @@ export type Dictionary = {
     ctaTitle: string;
     ctaLines: string[];
     ctaButton: string;
+    emailButton: string;
+    emailSubject: string;
   };
   proof: {
     eyebrow: string;
@@ -300,6 +302,8 @@ const he: Dictionary = {
       "מתאים לארגון שרוצה לעבור את כל המסלול, מהסיפור ועד התזמור.",
     ],
     ctaButton: "לקביעת שיחת היכרות",
+    emailButton: "לבירור על הרצאה במייל",
+    emailSubject: "בירור על הזמנת הרצאה",
   },
   proof: {
     eyebrow: "הופעות",
@@ -544,6 +548,8 @@ const en: Dictionary = {
       "For organizations that want the whole track, from the story to orchestration.",
     ],
     ctaButton: "Schedule an intro call",
+    emailButton: "Email about a talk",
+    emailSubject: "Speaking inquiry",
   },
   proof: {
     eyebrow: "Appearances",
