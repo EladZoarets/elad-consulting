@@ -191,7 +191,7 @@ const he: Dictionary = {
       { href: "#about", label: "אודות" },
       { href: "#blog", label: "מהשטח" },
     ],
-    cta: "לקביעת שיחה",
+    cta: "לקבוע שיחה",
     openMenu: "פתיחת תפריט",
     closeMenu: "סגירת תפריט",
     themeLight: "מעבר למצב בהיר",
@@ -199,8 +199,8 @@ const he: Dictionary = {
   },
   hero: {
     eyebrow: "Agentic Engineering & AI Transformation",
-    title: "AI כותב את הקוד. מי מתזמר את המפעל?",
-    subtitle: "מניסויי AI לייצור מדיד, עם תהליכי עבודה של סוכנים שאדם מתזמר.",
+    title: "AI כותב את הקוד. מי עושה את האורקסטרציה?",
+    subtitle: "מניסויי AI לייצור מדיד, עם תהליכי עבודה של סוכנים ואורקסטרציה אנושית.",
     intro:
       "אני אלעד זוארץ, מוביל Agentic Engineering & AI Transformation. אני עוזר לצוותי R&D ומוצר להפסיק לייצר עוד פיילוטים ולהתחיל לייצר תוצאות: workflows ברורים, סוכנים שעובדים בתוך הפיתוח ולא לידו, ומדדים שמראים מה השתנה.",
     tags: ["18+ שנות הנדסה וניהול", "ארגון R&D של כ-300 מפתחים"],
@@ -214,7 +214,7 @@ const he: Dictionary = {
     titleRest: "הפיתוח לא בהכרח נהיה טוב יותר.",
     body: "רוב הארגונים כבר נתנו לצוותים כלים, הריצו פיילוט, ואולי אפילו בנו סוכן. ובכל זאת, הקצב של הצוות לא באמת השתנה. הסיבה כמעט אף פעם לא טכנית: הכלי יושב ליד הפיתוח ולא בתוכו, אין מחויבות של המנהלים, ואין מדד ברור שמראה אם משהו השתפר.",
     close:
-      "ה-AI הוא לא הבעיה. החסר הוא מישהו שמתזמר: מגדיר את העבודה, מתכנן איך היא תבוצע, ומוודא את התוצאה.",
+      "ה-AI הוא לא הבעיה. החסר הוא אורקסטרייטור אנושי: מי שמגדיר את העבודה, מתכנן איך היא תבוצע, ומוודא את התוצאה.",
   },
   about: {
     eyebrow: "אודות",
@@ -222,7 +222,7 @@ const he: Dictionary = {
     paragraphs: [
       "בניתי את הקריירה שלי בכל השלבים, ממפתח ועד Director, לאורך יותר מ-18 שנה. הובלתי קבוצות R&D של כמה צוותים והעליתי מערכות לייצור בסקייל. היום אני מוביל Agentic Engineering & AI Transformation.",
       "גם בניתי מוצר SDLC מבוסס סוכנים. הוא עבד, הוא היה אוטונומי, ואנשים אהבו אותו, אבל הוא לא שיפר את המהירות של הצוותים. מהטעויות האלה נולדה הגישה שאני מלמד היום: מתחילים ממדדים ומהצוות, ולא מהכלי.",
-      "אני לא מוכר עוד כלי AI. אני מלמד צוותים לתזמר אנשים, תהליכים וסוכנים לכיוון של תוצאה אחת מדידה.",
+      "אני לא מוכר עוד כלי AI. אני מלמד צוותים אורקסטרציה: אנשים, תהליכים וסוכנים, לכיוון של תוצאה אחת מדידה.",
     ],
     photoAlt: "אלעד זוארץ",
   },
@@ -285,7 +285,7 @@ const he: Dictionary = {
         kicker: "הרצאה 3",
         title: "The Human Orchestrator",
         englishTitle: true,
-        lede: "מה זה Human Orchestrator, ואיך עוברים מתפקיד של מפקח לתפקיד של מתזמר בפיתוח מבוסס סוכנים. שלושת התפקידים:",
+        lede: "מה זה Human Orchestrator, ואיך עוברים מתפקיד של מפקח לתפקיד של אורקסטרייטור אנושי בפיתוח מבוסס סוכנים. שלושת התפקידים:",
         roles: [
           { term: "Define the work", detail: "להגדיר את העבודה" },
           { term: "Design the execution", detail: "לתכנן את הביצוע" },
@@ -307,10 +307,10 @@ const he: Dictionary = {
     ctaTitle: "בואו נתאים את זה לקהל שלכם",
     ctaLines: [
       "ייעוץ והטמעה: בתיאום.",
-      "מתאים לארגון שרוצה לעבור את כל המסלול, מהסיפור ועד התזמור.",
+      "מתאים לארגון שרוצה לעבור את כל המסלול, מהסיפור ועד האורקסטרציה.",
     ],
     ctaButton: "לקביעת שיחת היכרות",
-    emailButton: "לבירור על הרצאה במייל",
+    emailButton: "לכתוב לי במייל",
     emailSubject: "בירור על הזמנת הרצאה",
   },
   proof: {
@@ -350,7 +350,7 @@ const he: Dictionary = {
   booking: {
     eyebrow: "שיחת היכרות",
     title: "רוצים את זה אצלכם?",
-    lede: "ספרו לי מי הקהל ומה האתגר, ואני אציע את ההרצאה, הסדנה או החבילה שהכי מתאימה.",
+    lede: "ספרו לי מי הקהל ומה האתגר, ואציע את ההרצאה, הסדנה או התוכנית שהכי מתאימה.",
     availability:
       "הזמינות שלי מוגבלת. אני עושה את זה לצד התפקיד המלא שלי, 4 שעות בשבוע, בבקרים של ימי שלישי, חמישי ושישי.",
     slotTitle: "בחירת מועד",
@@ -444,7 +444,7 @@ const en: Dictionary = {
       { href: "#about", label: "About" },
       { href: "#blog", label: "Writing" },
     ],
-    cta: "Book a Call",
+    cta: "Book a conversation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     themeLight: "Switch to light mode",
@@ -564,7 +564,7 @@ const en: Dictionary = {
       "For organizations that want the whole track, from the story to orchestration.",
     ],
     ctaButton: "Schedule an intro call",
-    emailButton: "Email about a talk",
+    emailButton: "Email me about a talk",
     emailSubject: "Speaking inquiry",
   },
   proof: {
@@ -604,7 +604,7 @@ const en: Dictionary = {
   booking: {
     eyebrow: "Intro call",
     title: "Want this for your team?",
-    lede: "Tell me who the audience is and what the challenge is, and I'll suggest the talk, workshop, or bundle that fits best.",
+    lede: "Tell me who the audience is and what the challenge is, and I'll suggest the talk, workshop, or program that fits.",
     availability:
       "Limited availability: I do this alongside my full-time role, 4 hours a week, on Tuesday, Thursday, and Friday mornings.",
     slotTitle: "Choose a time slot",
@@ -623,8 +623,8 @@ const en: Dictionary = {
     meta: "30 min",
     submit: "Schedule an intro call",
     sending: "Sending...",
-    needSlot: "Please select a time slot above to continue",
-    successTitle: "Request received!",
+    needSlot: "Choose a time above to continue.",
+    successTitle: "Request received",
     successBody: "Thanks {name}. I'll get back to you within 24 hours to confirm the call.",
     selected: "Selected",
     another: "Send another request",

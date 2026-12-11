@@ -1,3 +1,4 @@
+import { LocaleText } from "@/components/MixedText";
 import { Lines } from "@/components/site/Lines";
 import { getLab, type Offering } from "@/lib/lab/catalog";
 import { offeringAccent, offeringPath } from "@/lib/site/paths";
@@ -59,7 +60,9 @@ function Row({
           <span aria-hidden="true"> · </span>
           {item.duration}
         </p>
-        <p className="mt-4 max-w-xl text-lg text-fg">{item.promise}</p>
+        <p className="mt-4 max-w-xl text-lg text-fg">
+          <LocaleText locale={locale} text={item.promise} />
+        </p>
         <a href={href} className="mt-5 inline-flex min-h-11 items-center font-semibold" style={{ color: accent }}>
           {fullPage}
         </a>
@@ -67,11 +70,11 @@ function Row({
       <div className="space-y-4 ps-4 text-muted">
         <p>
           <strong className="mb-1 block font-medium text-fg">{forHeading}</strong>
-          {item.audience}
+          <LocaleText locale={locale} text={item.audience} />
         </p>
         <p>
           <strong className="mb-1 block font-medium text-fg">{homeHeading}</strong>
-          {item.home}
+          <LocaleText locale={locale} text={item.home} />
         </p>
       </div>
     </article>

@@ -1,3 +1,4 @@
+import { LocaleText } from "@/components/MixedText";
 import { Lines } from "@/components/site/Lines";
 import { Portrait, StageStill } from "@/components/site/portrait";
 import { getLab, type Offering } from "@/lib/lab/catalog";
@@ -21,7 +22,9 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
           <h1 className="mt-3 max-w-[16ch] text-[clamp(2.2rem,5vw,4rem)] font-medium leading-[1.08] tracking-tight text-fg">
             <Lines lines={item.lines} />
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{item.promise}</p>
+          <p className="mt-4 max-w-2xl text-lg text-muted">
+            <LocaleText locale={locale} text={item.promise} />
+          </p>
           <div className="relative mt-8 h-72 max-w-xl overflow-hidden sm:h-96">
             <Portrait
               tone="wall"
@@ -31,13 +34,17 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
               className="object-cover object-[center_18%]"
             />
           </div>
-          <blockquote className="mt-8 max-w-xl text-2xl font-medium leading-snug text-fg">{item.pull}</blockquote>
+          <blockquote className="mt-8 max-w-xl text-2xl font-medium leading-snug text-fg">
+            <LocaleText locale={locale} text={item.pull} />
+          </blockquote>
           <section className="mt-10 max-w-2xl">
             <h2 className="flex items-center gap-3 text-2xl font-medium text-fg">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} aria-hidden="true" />
               {copy.forHeading}
             </h2>
-            <p className="mt-3 text-lg text-muted">{item.audience}</p>
+            <p className="mt-3 text-lg text-muted">
+              <LocaleText locale={locale} text={item.audience} />
+            </p>
           </section>
           <section className="mt-8 max-w-2xl">
             <h2 className="flex items-center gap-3 text-2xl font-medium text-fg">
@@ -46,7 +53,9 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
             </h2>
             <ul className="mt-3 list-disc space-y-2 ps-5 text-lg text-muted">
               {item.takeaways.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}>
+                  <LocaleText locale={locale} text={point} />
+                </li>
               ))}
             </ul>
           </section>
@@ -58,8 +67,12 @@ export function OfferingView({ locale, item }: { locale: Locale; item: Offering 
             <ol className="mt-3 space-y-3">
               {item.structure.map((step) => (
                 <li key={step.label}>
-                  <span className="block font-medium text-fg">{step.label}</span>
-                  <span className="text-muted">{step.detail}</span>
+                  <span className="block font-medium text-fg">
+                    <LocaleText locale={locale} text={step.label} />
+                  </span>
+                  <span className="text-muted">
+                    <LocaleText locale={locale} text={step.detail} />
+                  </span>
                 </li>
               ))}
             </ol>

@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LocaleText } from "@/components/MixedText";
 import { Portrait } from "@/components/site/portrait";
 import { getLab } from "@/lib/lab/catalog";
 import { stageColors, stageRest } from "@/lib/site/paths";
 import type { Locale } from "@/lib/i18n";
 
 type Phase = "idle" | "to-gate" | "gate" | "to-done" | "done";
-
-const TIMES = ["00:14", "00:31", "00:48", "01:06", "01:18"];
 
 export function Trace({ locale }: { locale: Locale }) {
   const copy = getLab(locale);
@@ -45,19 +44,6 @@ export function Trace({ locale }: { locale: Locale }) {
   const running = phase === "to-gate" || phase === "to-done";
   const lit = (index: number) => index <= progress;
 
-  function label(index: number): string {
-    if (index <= progress) {
-      if (index === 2) return trace.approved;
-      if (index === 4) return trace.opened;
-      return trace.ready;
-    }
-    if (phase === "gate" && index === 2) return trace.needsApproval;
-    if (running && index === progress + 1) return trace.running;
-    return trace.waiting;
-  }
-
-  const caption =
-    phase === "done" ? trace.captionDone : phase === "gate" || phase === "to-done" ? trace.captionGate : trace.captionIdle;
   const buttonLabel = phase === "gate" ? trace.approve : phase === "done" ? trace.again : running ? trace.running : trace.run;
 
   function onAction() {
@@ -80,12 +66,11 @@ export function Trace({ locale }: { locale: Locale }) {
           priority
           className="object-cover object-[center_18%]"
         />
-        <figcaption className="absolute inset-x-0 bottom-0 bg-bg/90 px-3 py-2 text-sm text-fg">{caption}</figcaption>
+        <figcaption className="absolute inset-x-0 bottom-0 bg-bg/90 px-3 py-2 text-sm text-fg">{copy.name}</figcaption>
       </figure>
       <div>
-        <p className="mb-1 flex items-baseline justify-between gap-4 font-mono text-xs text-muted">
-          <span dir="ltr">{progress >= 0 ? TIMES[Math.min(progress, TIMES.length - 1)] : "00:00"}</span>
-          <span>{trace.subject}</span>
+        <p className="mb-3 text-base text-fg">
+          <LocaleText locale={locale} text={trace.intro} />
         </p>
         <ol aria-live="polite" className="border-t border-line">
           {trace.steps.map((step, index) => {
@@ -105,19 +90,27 @@ export function Trace({ locale }: { locale: Locale }) {
                 <span>
                   <span
                     className="block font-medium"
+                    dir="ltr"
                     style={{ color: ink, textShadow: on ? `0 0 12px ${color}` : undefined }}
                   >
                     {step.title}
                   </span>
-                  <span className="block text-sm text-muted">{step.evidence}</span>
+                  <span className="block text-sm text-muted">
+                    <LocaleText locale={locale} text={step.evidence} />
+                  </span>
                 </span>
-                <span className="font-mono text-xs" style={{ color: ink }}>
-                  {label(index)}
+                <span className="font-mono text-sm" style={{ color: ink }} aria-hidden="true">
+                  {on ? "✓" : ""}
                 </span>
               </li>
             );
           })}
         </ol>
+        {phase === "gate" ? (
+          <p className="mt-3 text-sm text-muted">
+            <LocaleText locale={locale} text={trace.hint} />
+          </p>
+        ) : null}
         {reduced ? null : (
           <button
             type="button"
@@ -126,7 +119,7 @@ export function Trace({ locale }: { locale: Locale }) {
             aria-busy={running}
             className="mt-4 inline-flex min-h-11 items-center bg-human-fill px-4 font-semibold text-on-human disabled:opacity-50"
           >
-            {buttonLabel}
+            <LocaleText locale={locale} text={buttonLabel} />
           </button>
         )}
       </div>

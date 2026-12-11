@@ -1,4 +1,4 @@
-import MixedText from "@/components/MixedText";
+import { LocaleText } from "@/components/MixedText";
 import Booking from "@/components/Booking";
 import EmailButton from "@/components/ui/EmailButton";
 import { Portrait } from "@/components/site/portrait";
@@ -17,12 +17,12 @@ export function HomeView({ locale }: { locale: Locale }) {
   const method = locale === "he"
     ? [
         "אני לא מתחיל מכלי. אני יושב עם הצוות, בוחר מדד אחד שאפשר להסביר במשפט, ורואה איפה הזמן באמת הולך.",
-        "אחר כך אנחנו כותבים תהליך אחד למשימה חוזרת: מפרט, תוכנית, ואישור של אדם לפני שמישהו כותב קוד. הסוכנים רצים רק אחרי האישור.",
+        "אחר כך אנחנו כותבים Workflow אחד למשימה חוזרת: Spec, Plan, ואישור של אדם לפני שנכתב קוד. ה-Agents רצים רק אחרי האישור.",
         "ההצלחה נמדדת על הצוות. אם הקצב, האיכות או העלות לא זזים, הכלי לא שינה כלום.",
       ]
     : [
         "I don't start with a tool. I sit with the team, pick one measure that fits in a sentence, and see where the time actually goes.",
-        "Then we write one process for a recurring task: a spec, a plan, and a person's approval before any code is written. Agents run only after that approval.",
+        "Then we write one workflow for a recurring task: a spec, a plan, and a person's approval before any code is written. Agents run only after that approval.",
         "Success is measured on the team. If speed, quality, or cost do not move, the tool changed nothing.",
       ];
 
@@ -33,7 +33,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <Lines lines={headline} />
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted">
-          <MixedText text={sub} />
+          <LocaleText locale={locale} text={sub} />
         </p>
         <div className="mt-6 flex h-1 w-full max-w-xs" aria-hidden="true">
           {stageColors.map((color) => (
@@ -51,7 +51,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl">{copy.aboutTitle}</h2>
           {copy.about.map((paragraph) => (
             <p key={paragraph} className="mt-4 max-w-xl text-lg text-muted">
-              {paragraph}
+              <LocaleText locale={locale} text={paragraph} />
             </p>
           ))}
         </div>
@@ -67,7 +67,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {method.map((paragraph) => (
             <p key={paragraph} className="text-lg text-muted">
-              {paragraph}
+              <LocaleText locale={locale} text={paragraph} />
             </p>
           ))}
         </div>
