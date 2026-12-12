@@ -89,8 +89,18 @@ export function Film({
   useEffect(() => {
     if (hero) return;
     const onStart = () => {
+      const node = videoRef.current;
       setArmed(true);
-      setPlayRequest(true);
+      if (!node) return;
+      mutedRef.current = false;
+      setMuted(false);
+      node.muted = false;
+      node.play().then(() => setPlaying(true)).catch(() => {
+        node.muted = true;
+        mutedRef.current = true;
+        setMuted(true);
+        node.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      });
     };
     window.addEventListener("play-case-video", onStart);
     return () => window.removeEventListener("play-case-video", onStart);
@@ -129,12 +139,6 @@ export function Film({
 
   useEffect(() => {
     const node = videoRef.current;
-    if (!node || !armed || hero) return;
-    node.load();
-  }, [armed, hero]);
-
-  useEffect(() => {
-    const node = videoRef.current;
     if (!node || !playRequest || !armed) return;
     node.muted = mutedRef.current;
     node.load();
@@ -169,7 +173,7 @@ export function Film({
         onTimeUpdate={noteProgress}
         onEnded={noteProgress}
       >
-        {armed ? (
+        {armed || !hero ? (
           <>
             <source src={sources.webm} type="video/webm" />
             <source src={sources.mp4} type="video/mp4" />

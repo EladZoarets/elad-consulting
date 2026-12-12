@@ -12,8 +12,8 @@ export const TECHNICAL_VIDEO: VideoSources = {
 
 /**
  * Talking-to-camera film for the hero.
- * Leave null until those files are in public/; the hero then plays TECHNICAL_VIDEO,
- * and the lines below stay off the page.
+ * Leave null until those files are in public/. While this is null the hero
+ * renders no video, and the lines below stay off the page.
  */
 export const HERO_TALKING_VIDEO: VideoSources | null = null;
 

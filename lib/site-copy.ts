@@ -181,6 +181,7 @@ export type SiteCopy = {
     title: string;
     intro: string;
     interest: string;
+    choose: string;
     options: { id: ServiceId; label: string }[];
     name: string;
     email: string;
@@ -634,6 +635,7 @@ const he: SiteCopy = {
     title: "מחפשים הרצאה, סדנה או דרך לקדם את השימוש ב-AI בארגון שלכם?",
     intro: "ספרו לי בקצרה על הקהל, הארגון והמטרה שלכם, ואחזור אליכם עם הצעה מתאימה.",
     interest: "מה מעניין אתכם?",
+    choose: "בחרו",
     options: [
       { id: "talk", label: "הרצאה" },
       { id: "workshop", label: "סדנה" },
@@ -1114,6 +1116,7 @@ const en: SiteCopy = {
     title: "Looking for a talk, a workshop, or a way to move AI use forward in your organization?",
     intro: "Tell me briefly about your audience, organization and goal, and I'll get back to you with a suitable proposal.",
     interest: "What are you interested in?",
+    choose: "Select",
     options: [
       { id: "talk", label: "Talk" },
       { id: "workshop", label: "Workshop" },

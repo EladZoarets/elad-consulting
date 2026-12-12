@@ -7,18 +7,17 @@ import { Portrait } from "@/components/site/portrait";
 import { VideoSlot } from "@/components/site/VideoSlot";
 import { stageColors } from "@/lib/site/paths";
 import { contactHref, getSite } from "@/lib/site-copy";
-import { HERO_TALKING_CAPTIONS, HERO_TALKING_VIDEO, heroVideoSources, TECHNICAL_VIDEO } from "@/lib/videos";
+import { TECHNICAL_VIDEO } from "@/lib/videos";
 import type { Locale } from "@/lib/i18n";
 
 const restAccents = ["#A78BFA", "#FF6A3D", "#4F7CFF"];
 
 export function HomeView({ locale }: { locale: Locale }) {
   const copy = getSite(locale);
-  const talkingCaptions = HERO_TALKING_VIDEO ? HERO_TALKING_CAPTIONS[locale] : undefined;
 
   return (
     <main id="content">
-      <section className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-2 pt-12 sm:px-6 sm:pt-20">
         <p className="font-mono text-sm text-muted">
           <LocaleText locale={locale} text={copy.hero.eyebrow} />
         </p>
@@ -52,24 +51,14 @@ export function HomeView({ locale }: { locale: Locale }) {
             {copy.hero.secondary}
           </TrackedLink>
         </div>
-        <div className="mt-6 flex h-1 w-full max-w-xs" aria-hidden="true">
+        <div className="mt-10 flex h-1 w-full max-w-xs" aria-hidden="true">
           {stageColors.map((color) => (
             <span key={color} className="h-full flex-1" style={{ background: color }} />
           ))}
         </div>
-        <div className="mt-8">
-          <VideoSlot
-            locale={locale}
-            sources={heroVideoSources()}
-            variant="hero"
-            label={copy.video.heroLabel}
-            lines={talkingCaptions?.lines}
-            endCard={talkingCaptions?.end}
-          />
-        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pt-20">
         <h2 className="max-w-3xl text-3xl font-medium tracking-tight text-fg sm:text-4xl">
           <LocaleText locale={locale} text={copy.challenges.title} />
         </h2>

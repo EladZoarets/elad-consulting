@@ -249,7 +249,9 @@ export default function Booking({
                   onChange={(event) => setService(parseService(event.target.value))}
                   className={fieldClass}
                 >
-                  <option value=""></option>
+                  <option value="" disabled>
+                    {site.choose}
+                  </option>
                   {site.options.map((option) => (
                     <option key={option.id} value={option.id}>
                       {option.label}
