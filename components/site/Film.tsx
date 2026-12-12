@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { track } from "@vercel/analytics";
 import type { Locale } from "@/lib/i18n";
 import type { VideoSources } from "@/lib/videos";
 
@@ -18,15 +19,19 @@ export function Film({
   variant,
   locale,
   label,
+  watch = false,
 }: {
   sources: VideoSources;
   variant: "hero" | "case";
   locale: Locale;
   label: string;
+  watch?: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mutedRef = useRef(true);
+  const played = useRef(false);
+  const marks = useRef(new Set<number>());
   const [armed, setArmed] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -82,6 +87,34 @@ export function Film({
   }, [hero]);
 
   useEffect(() => {
+    if (hero) return;
+    const onStart = () => {
+      setArmed(true);
+      setPlayRequest(true);
+    };
+    window.addEventListener("play-case-video", onStart);
+    return () => window.removeEventListener("play-case-video", onStart);
+  }, [hero]);
+
+  const noteProgress = () => {
+    const node = videoRef.current;
+    if (!watch || !node || !node.duration) return;
+    const ratio = node.currentTime / node.duration;
+    for (const percent of [25, 50, 75, 100]) {
+      if (ratio + 0.001 >= percent / 100 && !marks.current.has(percent)) {
+        marks.current.add(percent);
+        track("video_progress", { percent, locale });
+      }
+    }
+  };
+
+  const notePlay = () => {
+    if (!watch || played.current) return;
+    played.current = true;
+    track("video_play", { locale });
+  };
+
+  useEffect(() => {
     const node = videoRef.current;
     if (!node || !armed || !hero || reduced) return;
     node.muted = mutedRef.current;
@@ -132,6 +165,9 @@ export function Film({
         loop={hero}
         controls={!hero}
         aria-label={label}
+        onPlay={notePlay}
+        onTimeUpdate={noteProgress}
+        onEnded={noteProgress}
       >
         {armed ? (
           <>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { LocaleText } from "@/components/MixedText";
+import { TrackedLink } from "@/components/site/TrackedLink";
 import { Portrait } from "@/components/site/portrait";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -31,9 +32,14 @@ export default function Page({ params }: { params: { locale: string } }) {
             <LocaleText locale={locale} text={paragraph} />
           </p>
         ))}
-        <a href={contactHref(locale)} className="mt-8 inline-flex min-h-11 items-center bg-human-fill px-5 font-semibold text-on-human">
+        <TrackedLink
+          href={contactHref(locale)}
+          event="cta_contact_click"
+          props={{ location: "about" }}
+          className="mt-8 inline-flex min-h-11 items-center bg-human-fill px-5 font-semibold text-on-human"
+        >
           {page.cta}
-        </a>
+        </TrackedLink>
       </div>
     </main>
   );

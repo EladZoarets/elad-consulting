@@ -109,26 +109,49 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const locale: Locale = body.locale === "en" ? "en" : "he";
     const messages = getSite(locale).contact.fieldErrors;
-    const name = singleLine(body.name).slice(0, 200);
-    const org = singleLine(body.org).slice(0, 200);
-    const email = singleLine(body.email).slice(0, 200);
-    const phone = singleLine(body.phone).slice(0, 50);
-    const role = singleLine(body.role).slice(0, 200);
-    const audience = singleLine(body.audience).slice(0, 200);
-    const timing = singleLine(body.timing).slice(0, 200);
-    const interest = singleLine(body.interest).slice(0, 200);
+    const clip = (value: unknown, max = 200) => singleLine(value).slice(0, max);
+    const name = clip(body.name);
+    const org = clip(body.org);
+    const email = clip(body.email);
+    const interest = clip(body.interest);
+    const service = clip(body.service);
     const message = String(body.message ?? "")
       .replace(/\r\n/g, "\n")
       .trim()
       .slice(0, 5000);
 
-    const errors: { name?: string; org?: string; email?: string } = {};
+    const errors: { name?: string; email?: string } = {};
     if (!name) errors.name = messages.name;
-    if (!org) errors.org = messages.org;
     if (!replyToAddress(email)) errors.email = messages.email;
-    if (errors.name || errors.org || errors.email) {
+    if (errors.name || errors.email) {
       return NextResponse.json({ ok: false, errors }, { status: 400 });
     }
+
+    const labels = getSite(locale).contact;
+    const conditional: string[] = [];
+    if (service === "talk") {
+      conditional.push(`${labels.talk.event}: ${clip(body.event)}`);
+      conditional.push(`${labels.talk.size}: ${clip(body.audienceSize)}`);
+      conditional.push(`${labels.talk.date}: ${clip(body.date)}`);
+    } else if (service === "workshop") {
+      conditional.push(`${labels.workshop.size}: ${clip(body.groupSize)}`);
+      conditional.push(`${labels.workshop.timing}: ${clip(body.timing)}`);
+    } else if (service === "advisory") {
+      conditional.push(`${labels.advisory.role}: ${clip(body.role)}`);
+      conditional.push(`${labels.advisory.question}: ${clip(body.question, 2000)}`);
+    } else if (service === "program") {
+      conditional.push(`${labels.program.size}: ${clip(body.teamSize)}`);
+      conditional.push(`${labels.program.process}: ${clip(body.process, 2000)}`);
+    }
+
+    const sourceParts: string[] = [];
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const) {
+      const value = clip(body[key]);
+      if (value) sourceParts.push(`${key}=${value}`);
+    }
+    const referrer = clip(body.referrer);
+    if (referrer) sourceParts.push(`referrer=${referrer}`);
+    const sourceLine = sourceParts.length === 0 ? "מקור: ישיר" : `מקור: ${sourceParts.join(", ")}`;
 
     const subject = `Booking: ${name}`;
     const lines = [
@@ -136,16 +159,15 @@ export async function POST(req: NextRequest) {
       ``,
       `Language: ${locale}`,
       `Name: ${name}`,
-      `Organization: ${org}`,
-      `Role: ${role}`,
       `Email: ${email}`,
-      `Phone: ${phone}`,
+      `Organization: ${org}`,
       `Interest: ${interest}`,
-      `Audience or team size: ${audience}`,
-      `Timing: ${timing}`,
       ``,
       `Message:`,
       message,
+      ``,
+      ...conditional,
+      sourceLine,
     ];
 
     const emailBody = lines.join("\n");

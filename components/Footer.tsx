@@ -1,4 +1,5 @@
 import { Newspaper, UserRound } from "lucide-react";
+import { MailtoLink, TrackedLink } from "@/components/site/TrackedLink";
 import { LocaleText } from "@/components/MixedText";
 import { profileHref, writingHref } from "@/lib/articles";
 import { getSite } from "@/lib/site-copy";
@@ -15,15 +16,25 @@ export default function Footer({ locale }: { locale: Locale }) {
           <LocaleText locale={locale} text={copy.tagline} />
         </p>
         <nav className="flex flex-wrap gap-x-4 gap-y-2">
-          {copy.links.map((link) => (
-            <a key={link.href} href={`/${locale}${link.href}`} className="inline-flex min-h-11 items-center text-fg hover:underline">
-              {link.label}
-            </a>
-          ))}
+          {copy.links.map((link) =>
+            link.href === "/talks" ? (
+              <TrackedLink
+                key={link.href}
+                href={`/${locale}${link.href}`}
+                event="cta_talks_click"
+                props={{ location: "footer", locale }}
+                className="inline-flex min-h-11 items-center text-fg hover:underline"
+              >
+                {link.label}
+              </TrackedLink>
+            ) : (
+              <a key={link.href} href={`/${locale}${link.href}`} className="inline-flex min-h-11 items-center text-fg hover:underline">
+                {link.label}
+              </a>
+            ),
+          )}
         </nav>
-        <a dir="ltr" href={`mailto:${email}`} className="inline-flex min-h-11 w-fit items-center text-fg hover:underline">
-          {email}
-        </a>
+        <MailtoLink email={email} location="footer" locale={locale} className="inline-flex min-h-11 w-fit items-center text-fg hover:underline" />
         <div className="flex items-center gap-3">
           <a
             href={profileHref}

@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import "@fontsource-variable/heebo/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "../globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { TrafficCapture } from "@/components/site/TrafficCapture";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getSite } from "@/lib/site-copy";
 
@@ -101,9 +103,11 @@ export default function LocaleLayout({
         <a className="skip-link" href="#content">
           {skip}
         </a>
+        <TrafficCapture />
         <Navbar locale={locale} />
         {children}
         <Footer locale={locale} />
+        <Analytics />
       </body>
     </html>
   );

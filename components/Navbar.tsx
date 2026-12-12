@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { track } from "@vercel/analytics";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { contactHref, getSite } from "@/lib/site-copy";
 import type { Locale } from "@/lib/i18n";
@@ -29,14 +30,26 @@ export default function Navbar({ locale }: { locale: Locale }) {
         </a>
         <div className="hidden items-center gap-4 lg:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} data-nav className="whitespace-nowrap text-sm text-muted hover:text-fg">
+            <a
+              key={link.href}
+              href={link.href}
+              data-nav
+              className="whitespace-nowrap text-sm text-muted hover:text-fg"
+              onClick={() => {
+                if (link.href.endsWith("/talks")) track("cta_talks_click", { location: "nav", locale });
+              }}
+            >
               {link.label}
             </a>
           ))}
         </div>
         <div className="flex items-center gap-2">
           <LanguageSwitcher locale={locale} />
-          <a href={contactHref(locale)} className="inline-flex min-h-11 items-center whitespace-nowrap bg-human-fill px-3 text-sm font-semibold text-on-human sm:px-4">
+          <a
+            href={contactHref(locale)}
+            onClick={() => track("cta_contact_click", { location: "nav" })}
+            className="inline-flex min-h-11 items-center whitespace-nowrap bg-human-fill px-3 text-sm font-semibold text-on-human sm:px-4"
+          >
             {copy.navCta}
           </a>
           <button
@@ -54,13 +67,25 @@ export default function Navbar({ locale }: { locale: Locale }) {
         <div className="border-t border-line bg-bg lg:hidden">
           <div className="flex flex-col px-4 py-3">
             {links.map((link) => (
-              <a key={link.href} href={link.href} data-nav onClick={() => setOpen(false)} className="flex min-h-11 items-center text-fg">
+              <a
+                key={link.href}
+                href={link.href}
+                data-nav
+                onClick={() => {
+                  setOpen(false);
+                  if (link.href.endsWith("/talks")) track("cta_talks_click", { location: "nav", locale });
+                }}
+                className="flex min-h-11 items-center text-fg"
+              >
                 {link.label}
               </a>
             ))}
             <a
               href={contactHref(locale)}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                track("cta_contact_click", { location: "nav" });
+              }}
               className="mt-2 inline-flex min-h-11 items-center justify-center bg-human-fill font-semibold text-on-human"
             >
               {copy.navCta}

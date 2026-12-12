@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { LocaleText } from "@/components/MixedText";
 import { BulletList, Prose, SectionBlock } from "@/components/site/Blocks";
 import { ServiceFrame } from "@/components/site/ServiceFrame";
+import { TalkView } from "@/components/site/TalkView";
 import { isLocale, locales } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getSite, talkBySlug } from "@/lib/site-copy";
@@ -36,6 +37,8 @@ export default function Page({ params }: { params: { locale: string; slug: strin
   const accent = accents[talk.slug] ?? "#3DD6F5";
 
   return (
+    <>
+    <TalkView slug={talk.slug} locale={locale} />
     <ServiceFrame
       locale={locale}
       title={talk.title}
@@ -70,5 +73,6 @@ export default function Page({ params }: { params: { locale: string; slug: strin
         </SectionBlock>
       ) : null}
     </ServiceFrame>
+    </>
   );
 }

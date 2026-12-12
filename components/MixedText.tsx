@@ -11,6 +11,9 @@ const LATIN_WORD = "[A-Za-z0-9@]+(?:['’&/+.\\-:][A-Za-z0-9@]+)*";
 const LATIN_RUN = new RegExp(`(${LATIN_WORD}(?:(?:, | )${LATIN_WORD})*)`, "g");
 
 export default function MixedText({ text }: { text: string }) {
+  if (!/[\u0590-\u05FF]/.test(text)) {
+    return <bdi dir="ltr">{text}</bdi>;
+  }
   const parts = text.split(LATIN_RUN);
   return (
     <>

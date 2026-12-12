@@ -11,6 +11,7 @@ export function VideoSlot({
   label,
   lines,
   endCard,
+  watch = false,
 }: {
   locale: Locale;
   sources: VideoSources;
@@ -18,6 +19,7 @@ export function VideoSlot({
   label: string;
   lines?: readonly string[];
   endCard?: string;
+  watch?: boolean;
 }) {
   return (
     <figure className="overflow-hidden border border-line bg-surface">
@@ -26,7 +28,7 @@ export function VideoSlot({
           <span key={color} className="h-full flex-1" style={{ background: color }} />
         ))}
       </div>
-      <Film sources={sources} variant={variant} locale={locale} label={label} />
+      <Film sources={sources} variant={variant} locale={locale} label={label} watch={watch} />
       {lines && lines.length > 0 ? (
         <ol className="space-y-3 px-5 py-5 text-base leading-relaxed text-fg sm:px-8">
           {lines.map((line) => (
