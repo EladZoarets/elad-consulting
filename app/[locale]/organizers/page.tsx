@@ -31,6 +31,9 @@ export default function Page({ params }: { params: { locale: string } }) {
         <CopyBio locale={locale} label={page.longLabel} text={page.longBio} copyLabel={page.copy} />
       </div>
       <SectionBlock accent={accent} index={1} title={page.topicsLabel}>
+        <p className="mt-3 text-lg text-muted">
+          <LocaleText locale={locale} text={page.topics} />
+        </p>
         <ul className="mt-3 space-y-2 text-lg">
           {talks.map((talk) => (
             <li key={talk.slug}>

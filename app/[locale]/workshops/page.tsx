@@ -21,15 +21,11 @@ export default function Page({ params }: { params: { locale: string } }) {
   const labels = getSite(locale).labels;
 
   return (
-    <ServiceFrame locale={locale} title={page.title} accent={accent} cta={page.cta} service="workshop">
+    <ServiceFrame locale={locale} title={page.title} subtitle={page.subtitle} accent={accent} cta={page.cta} service="workshop">
       <p className="mt-4 max-w-2xl text-lg text-muted">
         <LocaleText locale={locale} text={page.intro} />
       </p>
-      <h2 className="mt-10 flex items-center gap-3 text-3xl font-medium tracking-tight text-fg">
-        <span className="h-2.5 w-2.5 shrink-0" style={{ background: accent }} aria-hidden="true" />
-        <LocaleText locale={locale} text={page.name} />
-      </h2>
-      <SectionBlock accent={accent} index={1} title={labels.whyWorth}>
+      <SectionBlock accent={accent} index={1} title={page.name}>
         <Prose locale={locale} text={page.why} />
       </SectionBlock>
       <SectionBlock accent={accent} index={2} title={labels.for} panel>
