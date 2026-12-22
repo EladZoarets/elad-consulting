@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Booking from "@/components/Booking";
+import { JsonLd } from "@/components/site/JsonLd";
 import { isLocale } from "@/lib/i18n";
+import { pageGraph } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 import { getSite, parseService } from "@/lib/site-copy";
 
@@ -21,5 +23,19 @@ export default function Page({
 }) {
   if (!isLocale(params.locale)) notFound();
   const raw = Array.isArray(searchParams?.service) ? searchParams?.service[0] : searchParams?.service;
-  return <Booking locale={params.locale} heading="h1" service={parseService(raw)} />;
+  const page = getSite(params.locale).contact;
+  return (
+    <>
+      <JsonLd
+        data={pageGraph({
+          locale: params.locale,
+          path: "/contact",
+          title: page.metaTitle,
+          description: page.metaDescription,
+          type: "ContactPage",
+        })}
+      />
+      <Booking locale={params.locale} heading="h1" service={parseService(raw)} />
+    </>
+  );
 }

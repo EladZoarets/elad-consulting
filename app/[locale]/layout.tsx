@@ -6,11 +6,13 @@ import "../globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { JsonLd } from "@/components/site/JsonLd";
 import { TrafficCapture } from "@/components/site/TrafficCapture";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { graph, personNode, websiteNode } from "@/lib/schema";
+import { verificationMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { getSite } from "@/lib/site-copy";
-
-const site = "https://elad-consulting.com";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -25,8 +27,8 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return {
     title: meta.title,
     description: meta.description,
-    authors: [{ name: "Elad Zoarets", url: site }],
-    metadataBase: new URL(site),
+    authors: [{ name: "Elad Zoarets", url: SITE_URL }],
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -42,7 +44,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
       locale: locale === "he" ? "he_IL" : "en_US",
       alternateLocale: [locale === "he" ? "en_US" : "he_IL"],
       siteName: "Elad Zoarets",
-      url: `${site}/${locale}`,
+      url: `${SITE_URL}/${locale}`,
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: meta.title }],
     },
     twitter: {
@@ -51,6 +53,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
       description: meta.description,
       images: ["/og-image.png"],
     },
+    ...verificationMetadata(),
   };
 }
 
@@ -70,6 +73,7 @@ export default function LocaleLayout({
     <html lang={locale} dir={dir} className="dark" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark light" />
+        <JsonLd data={graph([personNode(locale), websiteNode()])} />
         <script
           dangerouslySetInnerHTML={{
             __html: `

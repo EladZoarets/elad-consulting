@@ -11,10 +11,24 @@ export type TrafficSource = {
   utm_content: string;
   utm_term: string;
   referrer: string;
+  channel: string;
 };
 
+export function classifyChannel(referrer: string, utmSource: string): string {
+  const value = `${utmSource} ${referrer}`.toLowerCase();
+  if (!value.trim()) return "direct";
+  if (value.includes("chatgpt") || value.includes("openai") || value.includes("chat.openai")) return "chatgpt";
+  if (value.includes("perplexity")) return "perplexity";
+  if (value.includes("gemini") || value.includes("bard.google")) return "gemini";
+  if (value.includes("claude") || value.includes("anthropic")) return "claude";
+  if (value.includes("copilot") || value.includes("bing.com") || value.includes("bing.")) return "bing";
+  if (value.includes("google.")) return "google";
+  if (utmSource) return "utm";
+  return "referral";
+}
+
 export function readTraffic(): TrafficSource {
-  const empty = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_term: "", referrer: "" };
+  const empty = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_term: "", referrer: "", channel: "direct" };
   if (typeof window === "undefined") return empty;
   try {
     const raw = sessionStorage.getItem(TRAFFIC_KEY);
@@ -26,6 +40,7 @@ export function readTraffic(): TrafficSource {
 }
 
 export function submitSource(traffic: TrafficSource) {
+  if (traffic.channel) return traffic.channel;
   if (traffic.utm_source) return traffic.utm_source;
   if (traffic.referrer) return traffic.referrer;
   return "direct";
@@ -51,6 +66,7 @@ export function TrafficCapture() {
         utm_content: params.get("utm_content") ?? "",
         utm_term: params.get("utm_term") ?? "",
         referrer,
+        channel: classifyChannel(referrer, params.get("utm_source") ?? ""),
       };
       sessionStorage.setItem(TRAFFIC_KEY, JSON.stringify(data));
     } catch {
