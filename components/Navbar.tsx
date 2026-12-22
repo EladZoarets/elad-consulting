@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { track } from "@vercel/analytics";
+import { Suspense } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { contactHref, getSite } from "@/lib/site-copy";
 import type { Locale } from "@/lib/i18n";
@@ -44,7 +45,9 @@ export default function Navbar({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <LanguageSwitcher locale={locale} />
+          <Suspense fallback={<span className="inline-flex h-11 min-w-11" />}>
+            <LanguageSwitcher locale={locale} />
+          </Suspense>
           <a
             href={contactHref(locale)}
             onClick={() => track("cta_contact_click", { location: "nav" })}

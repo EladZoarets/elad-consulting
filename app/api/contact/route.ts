@@ -151,6 +151,8 @@ export async function POST(req: NextRequest) {
     }
     const referrer = clip(body.referrer);
     if (referrer) sourceParts.push(`referrer=${referrer}`);
+    const channel = clip(body.channel);
+    if (channel) sourceParts.push(`channel=${channel}`);
     const sourceLine = sourceParts.length === 0 ? "מקור: ישיר" : `מקור: ${sourceParts.join(", ")}`;
 
     const subject = `Booking: ${name}`;

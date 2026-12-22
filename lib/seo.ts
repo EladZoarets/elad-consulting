@@ -1,36 +1,64 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
+import { OG_IMAGE, SITE_URL, localePath } from "@/lib/site";
 
-const site = "https://elad-consulting.com";
+export function pageMeta(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+  options?: { type?: "website" | "article"; publishedTime?: string; modifiedTime?: string; index?: boolean },
+): Metadata {
+  const canonicalPath = localePath(locale, path);
+  const url = `${SITE_URL}${canonicalPath}`;
+  const hePath = localePath("he", path);
+  const enPath = localePath("en", path);
+  const index = options?.index !== false;
 
-export function pageMeta(locale: Locale, path: string, title: string, description: string): Metadata {
-  const url = `${site}/${locale}${path}`;
   return {
     title,
     description,
+    metadataBase: new URL(SITE_URL),
+    authors: [{ name: "Elad Zoarets", url: SITE_URL }],
+    creator: "Elad Zoarets",
     alternates: {
-      canonical: `/${locale}${path}`,
+      canonical: canonicalPath,
       languages: {
-        he: `/he${path}`,
-        en: `/en${path}`,
-        "x-default": `/he${path}`,
+        he: hePath,
+        en: enPath,
+        "x-default": hePath,
       },
     },
+    robots: index ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       title,
       description,
-      type: "website",
+      type: options?.type ?? "website",
       url,
       locale: locale === "he" ? "he_IL" : "en_US",
       alternateLocale: [locale === "he" ? "en_US" : "he_IL"],
       siteName: "Elad Zoarets",
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }],
+      ...(options?.publishedTime ? { publishedTime: options.publishedTime } : {}),
+      ...(options?.modifiedTime ? { modifiedTime: options.modifiedTime } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
+      images: [OG_IMAGE],
+    },
+  };
+}
+
+export function verificationMetadata(): Metadata {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return {};
+  return {
+    verification: {
+      ...(google ? { google } : {}),
+      ...(bing ? { other: { "msvalidate.01": bing } } : {}),
     },
   };
 }

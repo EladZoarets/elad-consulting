@@ -23,6 +23,14 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/:key([A-Za-z0-9-]{8,128}).txt",
+        destination: "/api/indexnow-key?key=:key",
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

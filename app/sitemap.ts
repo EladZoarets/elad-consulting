@@ -1,42 +1,28 @@
 import { MetadataRoute } from "next";
-import { getSite } from "@/lib/site-copy";
-
-const site = "https://elad-consulting.com";
-
-const paths = [
-  "",
-  "/talks",
-  ...getSite("he").talks.map((talk) => `/talks/${talk.slug}`),
-  "/workshops",
-  "/advisory",
-  "/programs",
-  "/perspectives",
-  "/about",
-  "/organizers",
-  "/contact",
-];
+import { publicRoutes } from "@/lib/routes";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-11");
-  return paths.flatMap((path, index) => {
+  return publicRoutes.flatMap((route) => {
     const languages = {
-      he: `${site}/he${path}`,
-      en: `${site}/en${path}`,
-      "x-default": `${site}/he${path}`,
+      he: `${SITE_URL}/he${route.path}`,
+      en: `${SITE_URL}/en${route.path}`,
+      "x-default": `${SITE_URL}/he${route.path}`,
     };
+    const lastModified = new Date(`${route.lastModified}T00:00:00.000Z`);
     return [
       {
-        url: `${site}/he${path}`,
+        url: `${SITE_URL}/he${route.path}`,
         lastModified,
         changeFrequency: "monthly" as const,
-        priority: index === 0 ? 1 : 0.8,
+        priority: route.priority,
         alternates: { languages },
       },
       {
-        url: `${site}/en${path}`,
+        url: `${SITE_URL}/en${route.path}`,
         lastModified,
         changeFrequency: "monthly" as const,
-        priority: index === 0 ? 0.9 : 0.7,
+        priority: Math.max(0.5, route.priority - 0.1),
         alternates: { languages },
       },
     ];

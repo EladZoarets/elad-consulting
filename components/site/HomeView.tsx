@@ -8,6 +8,10 @@ import { VideoSlot } from "@/components/site/VideoSlot";
 import { stageColors } from "@/lib/site/paths";
 import { contactHref, getSite } from "@/lib/site-copy";
 import { TECHNICAL_VIDEO } from "@/lib/videos";
+import { JsonLd } from "@/components/site/JsonLd";
+import { FaqSection } from "@/components/site/FaqSection";
+import { getFaqs } from "@/lib/faqs";
+import { pageGraph, faqNode } from "@/lib/schema";
 import type { Locale } from "@/lib/i18n";
 
 const restAccents = ["#A78BFA", "#FF6A3D", "#4F7CFF"];
@@ -17,9 +21,21 @@ export function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <main id="content">
+      <JsonLd
+        data={pageGraph({
+          locale,
+          path: "",
+          title: copy.meta.title,
+          description: copy.meta.description,
+          extra: [faqNode(getFaqs(locale).slice(0, 4))],
+        })}
+      />
       <section className="mx-auto max-w-6xl px-4 pb-2 pt-12 sm:px-6 sm:pt-20">
         <p className="font-mono text-sm text-muted">
           <LocaleText locale={locale} text={copy.hero.eyebrow} />
+        </p>
+        <p className="mt-3 max-w-3xl text-lg text-fg">
+          <LocaleText locale={locale} text={copy.hero.identity} />
         </p>
         <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5.2vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-fg">
           <LocaleText locale={locale} text={copy.hero.title} />
@@ -155,16 +171,21 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <h2 className="text-3xl font-medium tracking-tight text-fg sm:text-4xl">{copy.topics.title}</h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          {copy.topics.items.map((item, index) => (
+          {copy.topics.items.map((item, index) => {
+            const href = [`/${locale}/ai-transformation`, `/${locale}/agentic-engineering`, `/${locale}/future-of-work`][index];
+            return (
             <article key={item.title} className="border border-line bg-surface p-5" style={{ borderInlineStart: `4px solid ${["#3DD6F5", "#4F7CFF", "#B8F03A"][index]}` }}>
               <h3 className="text-xl font-medium text-fg">
-                <LocaleText locale={locale} text={item.title} />
+                <a href={href} className="hover:underline">
+                  <LocaleText locale={locale} text={item.title} />
+                </a>
               </h3>
               <p className="mt-3 text-lg text-muted">
                 <LocaleText locale={locale} text={item.body} />
               </p>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -221,9 +242,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           {copy.articlesHome.cards.map((card) => (
             <a
               key={card.question}
-              href={card.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={card.href?.startsWith("http") ? card.href : `/${locale}${card.href ?? "/perspectives"}`}
+              {...(card.href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="block border border-line bg-surface p-5"
             >
               <p className="text-xl font-medium text-fg">
@@ -237,6 +257,17 @@ export function HomeView({ locale }: { locale: Locale }) {
         </div>
         <a href={`/${locale}/perspectives`} className="mt-6 inline-flex min-h-11 items-center font-semibold text-human">
           {copy.articlesHome.cta}
+        </a>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <FaqSection
+          locale={locale}
+          title={locale === "he" ? "שאלות נפוצות" : "Frequently asked questions"}
+          items={getFaqs(locale).slice(0, 4)}
+        />
+        <a href={`/${locale}/faq`} className="mt-6 inline-flex min-h-11 items-center font-semibold text-human">
+          {locale === "he" ? "לכל השאלות" : "All questions"}
         </a>
       </section>
 

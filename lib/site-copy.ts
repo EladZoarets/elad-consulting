@@ -53,6 +53,7 @@ export type SiteCopy = {
   panelEmail: string;
   hero: {
     eyebrow: string;
+    identity: string;
     title: string;
     subtitle: string;
     p1: string;
@@ -156,7 +157,9 @@ export type SiteCopy = {
     metaTitle: string;
     metaDescription: string;
     title: string;
+    bio: string[];
     paragraphs: string[];
+    sections: { title: string; body: string }[];
     cta: string;
   };
   organizers: {
@@ -210,9 +213,9 @@ const series = "https://www.linkedin.com/in/eladz/recent-activity/articles/";
 
 const he: SiteCopy = {
   meta: {
-    title: "אלעד זוארץ: הרצאות, סדנאות וייעוץ על AI ועתיד העבודה",
+    title: "אלעד זוארץ: מרצה ומומחה להטמעת AI וטרנספורמציית AI בארגונים",
     description:
-      "הרצאות, סדנאות, ייעוץ אסטרטגי ותוכניות הטמעה על AI Transformation, Agentic Engineering ועתיד העבודה, מתוך ניסיון בבנייה בפועל.",
+      "אלעד זוארץ הוא מרצה, יועץ ומומחה לטרנספורמציית AI. הרצאות, סדנאות, ייעוץ ותוכניות הטמעה על AI Transformation, Agentic Engineering ועתיד העבודה.",
   },
   name: "אלעד זוארץ",
   nav: [
@@ -236,6 +239,10 @@ const he: SiteCopy = {
       { href: "/programs", label: "תוכניות הטמעה" },
       { href: "/perspectives", label: "נקודות מבט" },
       { href: "/about", label: "אודות" },
+      { href: "/case-studies", label: "מקרי בוחן" },
+      { href: "/faq", label: "שאלות נפוצות" },
+      { href: "/ai-speaker", label: "מרצה ל-AI" },
+      { href: "/ai-transformation", label: "טרנספורמציית AI" },
       { href: "/organizers", label: "למארגני אירועים" },
       { href: "/contact", label: "יצירת קשר" },
     ],
@@ -247,6 +254,7 @@ const he: SiteCopy = {
   panelEmail: "או כתבו לי: eladzoarets@gmail.com",
   hero: {
     eyebrow: "AI Transformation · Agentic Engineering · עתיד העבודה",
+    identity: "אלעד זוארץ | מרצה ומומחה להטמעת בינה מלאכותית וטרנספורמציית AI בארגונים",
     title: "האתגר האמיתי מתחיל אחרי שהטכנולוגיה עובדת.",
     subtitle: "ארגונים משקיעים ב-AI, העובדים משתמשים בו, אבל האם הארגון כולו הפך ליעיל יותר?",
     p1: "בארגון פיתוח של כ-300 מפתחים בניתי תהליך פיתוח מבוסס AI מקצה לקצה. שם גיליתי עד כמה גדול הפער בין מה שהטכנולוגיה מסוגלת לעשות לבין היכולת של ארגונים להשתנות.",
@@ -340,7 +348,7 @@ const he: SiteCopy = {
         body: "בניתי מערכות ותהליכי עבודה שבהם Agents מבצעים משימות פיתוח מורכבות מקצה לקצה.",
         links: [
           { phrase: "המאמר Building an Agentic SDLC", href: sdlc },
-          { phrase: "מקרה הבוחן", href: "#case" },
+          { phrase: "מקרה הבוחן", href: "/case-studies/agentic-sdlc" },
         ],
       },
       {
@@ -390,17 +398,17 @@ const he: SiteCopy = {
       {
         question: "מה נשאר מתפקיד המפתח כשה-AI מתכנן ומבצע את העבודה?",
         title: "מ-Supervisor ל-Orchestrator: השינוי בתפקיד מפתח התוכנה",
-        href: orchestrator,
+        href: "/perspectives/supervisor-to-orchestrator",
       },
       {
         question: "מה קורה לכלכלה שכבר אינה זקוקה לכל העובדים שלה?",
         title: "The Day After Work: What Happens When an Economy No Longer Needs Its Workers?",
-        href: dayAfter,
+        href: "/perspectives/day-after-work",
       },
       {
         question: "מה למדתי כשנתתי ל-AI אחריות על תהליך הפיתוח?",
         title: "Building an Agentic SDLC: What I Learned When AI Started Writing the Code",
-        href: sdlc,
+        href: "/perspectives/building-an-agentic-sdlc",
       },
     ],
     cta: "לכל המאמרים ונקודות המבט",
@@ -438,10 +446,10 @@ const he: SiteCopy = {
   talks: [
     {
       slug: "the-real-challenge",
-      metaTitle: "האתגר האמיתי מתחיל אחרי שהטכנולוגיה עובדת",
-      metaDescription: "מה נדרש כדי ש-AI ישנה את הדרך שבה ארגון עובד. הסיפור שלי מהשטח וארבעה צעדים להתחלה.",
+      metaTitle: "הרצאה על הטמעת AI וטרנספורמציית AI בארגונים: האתגר האמיתי",
+      metaDescription: "הרצאה של אלעד זוארץ על הטמעת בינה מלאכותית וטרנספורמציית AI בארגונים. מה נדרש אחרי שהטכנולוגיה כבר עובדת.",
       title: "האתגר האמיתי מתחיל אחרי שהטכנולוגיה עובדת",
-      subtitle: "מה נדרש כדי ש-AI ישנה את הדרך שבה ארגון עובד",
+      subtitle: "הרצאה על הטמעת בינה מלאכותית וטרנספורמציית AI בארגונים",
       why: "בניתי תהליך פיתוח שבו Agents מבצעים את העבודה. כשהוא עבד, השאלות הקשות היו ארגוניות: מי מחויב לשינוי, מה נחשב הצלחה, ואיך שינוי עובר ממפתח נלהב לצוותים שלמים.",
       audience: "הנהלות, מנהלי פיתוח, מובילי חדשנות וטרנספורמציה, אנשי R&D ומוצר.",
       take: [
@@ -453,10 +461,10 @@ const he: SiteCopy = {
     },
     {
       slug: "engineer-the-workflow",
-      metaTitle: "מפרומפט ל-Workflow: איך הופכים שימוש ב-AI לדרך עבודה",
-      metaDescription: "איך הופכים שימוש נקודתי ב-AI לדרך עבודה שאפשר לסמוך עליה.",
+      metaTitle: "הרצאה על Agentic Engineering: מפרומפט ל-Workflow",
+      metaDescription: "הרצאה של אלעד זוארץ על פיתוח תוכנה באמצעות AI: איך הופכים שימוש נקודתי לדרך עבודה שאפשר לסמוך עליה.",
       title: "מפרומפט ל-Workflow",
-      subtitle: "איך הופכים שימוש נקודתי ב-AI לדרך עבודה שאפשר לסמוך עליה",
+      subtitle: "הרצאה על Agentic Engineering: איך הופכים שימוש נקודתי ב-AI לדרך עבודה",
       why: "כולם משתמשים ב-AI, ורוב הצוותים עדיין פותרים את אותה בעיה מחדש בכל פעם. ההרצאה עוסקת בהפיכת שימוש בודד לתהליך חוזר שמגיע לתוצאה שאפשר לבדוק.",
       audience: "אנשי R&D ומוצר, Tech Leads ומנהלי צוותים.",
       take: [
@@ -469,10 +477,10 @@ const he: SiteCopy = {
     },
     {
       slug: "human-orchestrator",
-      metaTitle: "The Human Orchestrator: התפקיד של האדם לצד Agents",
-      metaDescription: "מעבר מפיקוח על פעולות לאורקסטרציה של העבודה.",
+      metaTitle: "הרצאה על סוכני AI: The Human Orchestrator",
+      metaDescription: "הרצאה של אלעד זוארץ על תפקיד האדם כש-Agents מבצעים את העבודה. מעבר מפיקוח לאורקסטרציה.",
       title: "The Human Orchestrator",
-      subtitle: "מה התפקיד של האדם כש-Agents מבצעים את העבודה",
+      subtitle: "הרצאה על סוכני AI ועל תפקיד האדם כ-Orchestrator",
       why: "כש-Agents כותבים חלק גדל מהקוד, נשאלת השאלה מה תפקיד האדם. אישור של כל פעולה לא מחזיק: האדם הופך לצוואר בקבוק, או מתחיל לאשר בלי לקרוא. אני מציג מודל אחר, מפיקוח על פעולות לאורקסטרציה של העבודה.",
       audience: "מנהלי צוותים, Tech Leads, מנהלי פיתוח ואנשי מוצר.",
       take: [
@@ -484,10 +492,10 @@ const he: SiteCopy = {
     },
     {
       slug: "future-of-work",
-      metaTitle: "עתיד העבודה: מה קורה כשהמכונה מתחילה לעבוד במקומנו?",
-      metaDescription: "תפקידים, ארגונים, מקצועות וכלכלה בעולם שבו AI מבצע עבודה. להנהלות ולכנסים עסקיים.",
+      metaTitle: "הרצאה על עתיד העבודה ובינה מלאכותית: אלעד זוארץ",
+      metaDescription: "הרצאה להנהלות ולכנסים על תפקידים, ארגונים, מקצועות וכלכלה בעולם שבו AI מבצע עבודה.",
       title: "עתיד העבודה: מה קורה כשהמכונה מתחילה לעבוד במקומנו?",
-      subtitle: "תפקידים, ארגונים, מקצועות וכלכלה בעולם שבו AI מבצע עבודה",
+      subtitle: "הרצאה על עתיד העבודה ובינה מלאכותית: תפקידים, ארגונים וכלכלה",
       why: "רוב השיחה על AI עוסקת בכמה מהר אפשר לעבוד. ההרצאה הזאת שואלת מה קורה לעבודה עצמה. אני מגיע לשאלה מתוך בנייה של תהליכים שבהם מכונה מבצעת עבודה שאנשים עשו. אני מציע דרך לחשוב על מה שמגיע, ושאלות שכל הנהלה צריכה לשאול.",
       audience: "הנהלות, כנסים עסקיים, גופים ציבוריים וארגונים פיננסיים. אין צורך ברקע טכנולוגי.",
       outline: [
@@ -600,14 +608,45 @@ const he: SiteCopy = {
     cta: "לעקוב אחרי הכתיבה שלי",
   },
   about: {
-    metaTitle: "אודות אלעד זוארץ",
-    metaDescription: "התחלתי כמפתח והובלתי צוותים. היום אני עוסק בדרך שבה AI משנה ארגונים, תפקידים ועבודה.",
+    metaTitle: "אודות אלעד זוארץ: מרצה ומומחה לטרנספורמציית AI",
+    metaDescription:
+      "אלעד זוארץ הוא מרצה, יועץ ומומחה לטרנספורמציית AI בארגונים, עם רקע בפיתוח תוכנה, הובלת צוותים ובניית תהליכי Agentic SDLC.",
     title: "אני חושב על עתיד העבודה, ובונה אותו בפועל",
+    bio: [
+      "אלעד זוארץ (Elad Zoarets) הוא מרצה, יועץ ומומחה לטרנספורמציית AI בארגונים, המתמחה בהטמעת בינה מלאכותית בארגוני פיתוח, בבניית מערכות Agentic AI ובפיתוח תהליכי Agentic SDLC.",
+      "אלעד מגיע מרקע של פיתוח תוכנה, הובלת צוותים וניהול קבוצות פיתוח, ומשלב ניסיון מעשי בבניית מערכות מבוססות AI עם ניסיון בהובלת תהליכי שינוי טכנולוגיים וארגוניים.",
+    ],
     paragraphs: [
       "התחלתי כמפתח תוכנה. הובלתי צוות, ניהלתי קבוצת פיתוח והקמתי AI Guild כדי לקדם שימוש ב-AI בארגון.",
       "היום אני עוסק בשלושה תחומים: AI Transformation, איך ארגונים משנים את אופן העבודה שלהם; Agentic Engineering, תכנון ובנייה של תהליכים שבהם Agents מבצעים עבודה; ועתיד העבודה, מה קורה לתפקידים, למקצועות ולארגונים כשחלק מהעבודה עובר למכונה.",
       "בניתי תהליך פיתוח מבוסס AI מקצה לקצה. הוא לימד אותי שהטכנולוגיה היא חצי מהעבודה. החצי השני הוא תפקידים, מדדים והחלטות.",
       "אני כותב באופן קבוע על הנושאים האלה וממשיך להתנסות בעצמי.",
+    ],
+    sections: [
+      {
+        title: "רקע מקצועי",
+        body: "התחלתי כמפתח תוכנה. אחר כך הובלתי צוות וניהלתי קבוצת פיתוח. הרקע הזה מאפשר לי לדבר גם עם מהנדסים וגם עם הנהלות.",
+      },
+      {
+        title: "ניסיון הנדסי מעשי",
+        body: "בארגון פיתוח של כ-300 מפתחים בניתי תהליך פיתוח מבוסס AI מקצה לקצה, שבו Agents מבצעים עבודה ואנשים מגדירים, מאשרים ומחליטים. בניית המערכת בתוך הארגון אינה זהה לאימוץ של הארגון כולו.",
+      },
+      {
+        title: "ניסיון בשינוי ארגוני",
+        body: "הקמתי AI Guild ועבדתי על הפער בין יכולת טכנולוגית לאימוץ. כשהתהליך עבד, השאלות הקשות היו ארגוניות: מחויבות, מדדים והרגלים.",
+      },
+      {
+        title: "תחומי מומחיות",
+        body: "AI Transformation, הטמעת AI בארגונים, Agentic Engineering, Agentic SDLC, פיתוח תוכנה אוטונומי, AI Governance, שיתוף אדם ו-Agent, ועתיד העבודה.",
+      },
+      {
+        title: "נושאי הרצאות",
+        body: "הטמעת AI וטרנספורמציה ארגונית, מעבר מפרומפט ל-Workflow, תפקיד האדם כ-Orchestrator, ועתיד העבודה.",
+      },
+      {
+        title: "פרסומים ופרופילים",
+        body: "אני כותב ב-Medium וב-LinkedIn. הפרופילים הציבוריים מופיעים בתחתית האתר.",
+      },
     ],
     cta: "לשיחה קצרה",
   },
@@ -683,9 +722,9 @@ const he: SiteCopy = {
 
 const en: SiteCopy = {
   meta: {
-    title: "Elad Zoarets: Talks, Workshops and Advisory on AI and the Future of Work",
+    title: "Elad Zoarets: AI Transformation Expert, Speaker and Consultant",
     description:
-      "Talks, workshops, strategic advisory and adoption programs on AI Transformation, Agentic Engineering and the future of work, from hands-on building experience.",
+      "Elad Zoarets is an AI Transformation expert, speaker and consultant. Talks, workshops, advisory and adoption programs on AI Transformation, Agentic Engineering and the future of work.",
   },
   name: "Elad Zoarets",
   nav: [
@@ -709,6 +748,10 @@ const en: SiteCopy = {
       { href: "/programs", label: "Adoption programs" },
       { href: "/perspectives", label: "Perspectives" },
       { href: "/about", label: "About" },
+      { href: "/case-studies", label: "Case studies" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/ai-speaker", label: "AI speaker" },
+      { href: "/ai-transformation", label: "AI transformation" },
       { href: "/organizers", label: "For event organizers" },
       { href: "/contact", label: "Contact" },
     ],
@@ -720,6 +763,7 @@ const en: SiteCopy = {
   panelEmail: "Or write to me: eladzoarets@gmail.com",
   hero: {
     eyebrow: "AI Transformation · Agentic Engineering · The Future of Work",
+    identity: "Elad Zoarets | AI Transformation Expert, Speaker and Consultant",
     title: "The real challenge starts once the technology works.",
     subtitle: "Organizations invest in AI and people use it. But has the organization as a whole become more effective?",
     p1: "In an R&D organization of about 300 developers, I built an end-to-end AI-based development process. That's where I saw how wide the gap is between what the technology can do and an organization's ability to change.",
@@ -813,7 +857,7 @@ const en: SiteCopy = {
         body: "I've built systems and workflows in which Agents carry out complex development tasks end to end.",
         links: [
           { phrase: "the article Building an Agentic SDLC", href: sdlc },
-          { phrase: "the case study", href: "#case" },
+          { phrase: "the case study", href: "/case-studies/agentic-sdlc" },
         ],
       },
       {
@@ -867,17 +911,17 @@ const en: SiteCopy = {
       {
         question: "What's left of the developer's role when AI plans and executes the work?",
         title: "מ-Supervisor ל-Orchestrator: השינוי בתפקיד מפתח התוכנה",
-        href: orchestrator,
+        href: "/perspectives/supervisor-to-orchestrator",
       },
       {
         question: "What happens to an economy that no longer needs all of its workers?",
         title: "The Day After Work: What Happens When an Economy No Longer Needs Its Workers?",
-        href: dayAfter,
+        href: "/perspectives/day-after-work",
       },
       {
         question: "What did I learn when I gave AI responsibility for the development process?",
         title: "Building an Agentic SDLC: What I Learned When AI Started Writing the Code",
-        href: sdlc,
+        href: "/perspectives/building-an-agentic-sdlc",
       },
     ],
     cta: "All articles and perspectives",
@@ -915,10 +959,11 @@ const en: SiteCopy = {
   talks: [
     {
       slug: "the-real-challenge",
-      metaTitle: "The Real Challenge Starts Once the Technology Works",
-      metaDescription: "What it takes for AI to change how an organization works. My story from the field, and four steps to start.",
+      metaTitle: "Talk on AI Adoption and AI Transformation: The Real Challenge",
+      metaDescription:
+        "A talk by Elad Zoarets on AI adoption and AI transformation in organizations. What it takes after the technology already works.",
       title: "The real challenge starts once the technology works",
-      subtitle: "What it takes for AI to change how an organization works",
+      subtitle: "A talk on AI adoption and AI transformation in organizations",
       why: "I built a development process in which Agents do the work. Once it worked, the hard questions were organizational: who is committed to the change, what counts as success, and how a change travels from one enthusiastic developer to whole teams.",
       audience: "Leadership teams, engineering managers, innovation and transformation leads, R&D and product people.",
       take: [
@@ -930,10 +975,11 @@ const en: SiteCopy = {
     },
     {
       slug: "engineer-the-workflow",
-      metaTitle: "From Prompt to Workflow: Turning AI Use into a Way of Working",
-      metaDescription: "How to turn isolated AI use into a way of working you can rely on.",
+      metaTitle: "Talk on Agentic Engineering: From Prompt to Workflow",
+      metaDescription:
+        "A talk by Elad Zoarets on software development with AI: how to turn isolated use into a way of working you can rely on.",
       title: "From Prompt to Workflow",
-      subtitle: "How to turn isolated AI use into a way of working you can rely on",
+      subtitle: "A talk on Agentic Engineering: turning isolated AI use into a way of working",
       why: "Everyone uses AI, and most teams still solve the same problem from scratch every time. The talk is about turning a one-off use into a repeatable process that reaches a result you can check.",
       audience: "R&D and product people, Tech Leads and team managers.",
       take: [
@@ -946,10 +992,11 @@ const en: SiteCopy = {
     },
     {
       slug: "human-orchestrator",
-      metaTitle: "The Human Orchestrator: The Person's Role Alongside Agents",
-      metaDescription: "From supervising actions to orchestrating the work.",
+      metaTitle: "Talk on AI Agents: The Human Orchestrator",
+      metaDescription:
+        "A talk by Elad Zoarets on the person's role when Agents do the work. From supervising actions to orchestrating the work.",
       title: "The Human Orchestrator",
-      subtitle: "What the person's role is when Agents do the work",
+      subtitle: "A talk on AI agents and the person's role as Orchestrator",
       why: "As Agents write a growing share of the code, the question is what the person's role is. Approving every action doesn't hold up: the person becomes a bottleneck, or starts approving without reading. I present a different model, from supervising actions to orchestrating the work.",
       audience: "Team managers, Tech Leads, engineering managers and product people.",
       take: [
@@ -961,10 +1008,11 @@ const en: SiteCopy = {
     },
     {
       slug: "future-of-work",
-      metaTitle: "The Future of Work: What Happens When Machines Start Working Instead of Us?",
-      metaDescription: "Roles, organizations, professions and the economy in a world where AI does work. For leadership teams and business conferences.",
+      metaTitle: "Talk on the Future of Work and AI: Elad Zoarets",
+      metaDescription:
+        "A talk for leadership teams and conferences on roles, organizations, professions and the economy in a world where AI does work.",
       title: "The Future of Work: What Happens When Machines Start Working Instead of Us?",
-      subtitle: "Roles, organizations, professions and the economy in a world where AI does work",
+      subtitle: "A talk on the future of work and AI: roles, organizations and the economy",
       why: "Most conversations about AI are about how fast we can work. This talk asks what happens to work itself. I come to the question from building processes where machines do work that people used to do. I offer a way to think about what's coming, and questions every leadership team should be asking.",
       audience: "Leadership teams, business conferences, public bodies and financial organizations. No technical background needed.",
       outline: [
@@ -1081,14 +1129,45 @@ const en: SiteCopy = {
     cta: "Follow my writing",
   },
   about: {
-    metaTitle: "About Elad Zoarets",
-    metaDescription: "I started as a developer and went on to lead teams. Today I focus on how AI changes organizations, roles and work.",
+    metaTitle: "About Elad Zoarets: AI Transformation Expert, Speaker and Consultant",
+    metaDescription:
+      "Elad Zoarets is an AI Transformation expert, speaker and consultant with a background in software engineering, team leadership and Agentic SDLC.",
     title: "I think about the future of work, and I build it",
+    bio: [
+      "Elad Zoarets is a speaker, consultant and AI Transformation expert who specializes in AI adoption in R&D organizations, building Agentic AI systems and developing Agentic SDLC processes.",
+      "He comes from software engineering, team leadership and engineering group leadership, and combines hands-on experience building AI-based systems with experience leading technological and organizational change.",
+    ],
     paragraphs: [
       "I started as a software developer. I led a team, managed an engineering group and founded an AI Guild to promote the use of AI in the organization.",
       "Today I work in three connected areas: AI Transformation, how organizations change the way they work; Agentic Engineering, designing and building processes where Agents do the work; and the Future of Work, what happens to roles, professions and organizations when part of the work moves to machines.",
       "I built an end-to-end AI-based development process. It taught me that technology is half of the job. The other half is roles, metrics and decisions.",
       "I write regularly about these topics and keep experimenting hands-on.",
+    ],
+    sections: [
+      {
+        title: "Professional background",
+        body: "I started as a software developer. Later I led a team and managed an engineering group. That background lets me speak with both engineers and leadership teams.",
+      },
+      {
+        title: "Practical engineering experience",
+        body: "In an R&D organization of about 300 developers, I built an end-to-end AI-based development process in which Agents do the work and people define, approve and decide. Building the system inside the organization is not the same as adoption by the whole organization.",
+      },
+      {
+        title: "Organizational transformation experience",
+        body: "I founded an AI Guild and worked on the gap between technical capability and adoption. Once the process worked, the hard questions were organizational: commitment, metrics and habits.",
+      },
+      {
+        title: "Areas of expertise",
+        body: "AI Transformation, enterprise AI adoption, Agentic Engineering, Agentic SDLC, autonomous software development, AI Governance, human-Agent collaboration, and the future of work.",
+      },
+      {
+        title: "Speaking topics",
+        body: "AI adoption and organizational transformation, moving from prompt to Workflow, the human role as Orchestrator, and the future of work.",
+      },
+      {
+        title: "Publications and profiles",
+        body: "I write on Medium and LinkedIn. The public profiles are linked in the site footer.",
+      },
     ],
     cta: "Let's talk",
   },

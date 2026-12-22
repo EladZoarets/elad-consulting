@@ -4,6 +4,7 @@ import { ServiceFrame } from "@/components/site/ServiceFrame";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getSite } from "@/lib/site-copy";
+import { PageView } from "@/components/site/PageView";
 
 const accent = "#FF6A3D";
 
@@ -20,6 +21,8 @@ export default function Page({ params }: { params: { locale: string } }) {
   const labels = getSite(locale).labels;
 
   return (
+    <>
+    <PageView event="consulting_view" props={{ page: "advisory", locale }} />
     <ServiceFrame locale={locale} title={page.title} subtitle={page.subtitle} accent={accent} cta={page.cta} service="advisory">
       <Prose locale={locale} text={page.intro} />
       <SectionBlock accent={accent} index={1} title={labels.possible}>
@@ -32,5 +35,6 @@ export default function Page({ params }: { params: { locale: string } }) {
         <Prose locale={locale} text={page.format} />
       </SectionBlock>
     </ServiceFrame>
+    </>
   );
 }

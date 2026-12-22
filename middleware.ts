@@ -1,24 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n";
+import { localeLessPaths } from "@/lib/routes";
 
 const COOKIE = "locale";
 const YEAR = 60 * 60 * 24 * 365;
 
-/** Locale-less public pages. Each redirects to the same path under Hebrew. */
-const HEBREW_PATHS = new Set([
-  "/contact",
-  "/talks",
-  "/talks/the-real-challenge",
-  "/talks/engineer-the-workflow",
-  "/talks/human-orchestrator",
-  "/talks/future-of-work",
-  "/workshops",
-  "/advisory",
-  "/programs",
-  "/perspectives",
-  "/about",
-  "/organizers",
-]);
+const HEBREW_PATHS = new Set(localeLessPaths);
+
+const CRAWLER_UA =
+  /googlebot|bingbot|slurp|duckduckbot|baiduspider|yandex|oai-searchbot|chatgpt-user|perplexitybot|claude-searchbot|claudebot|applebot|facebookexternalhit|linkedinbot|twitterbot/i;
 
 function languageQuality(header: string, prefix: string): number | null {
   let best: number | null = null;
@@ -36,6 +26,9 @@ function languageQuality(header: string, prefix: string): number | null {
 }
 
 function preferredLocale(request: NextRequest): Locale {
+  const ua = request.headers.get("user-agent") ?? "";
+  if (CRAWLER_UA.test(ua)) return defaultLocale;
+
   const saved = request.cookies.get(COOKIE)?.value;
   if (saved && isLocale(saved)) return saved;
 
@@ -67,7 +60,7 @@ export function middleware(request: NextRequest) {
     const locale = preferredLocale(request);
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}`;
-    return withLocaleCookie(NextResponse.redirect(url), locale);
+    return withLocaleCookie(NextResponse.redirect(url, 308), locale);
   }
 
   if (HEBREW_PATHS.has(pathname)) {
